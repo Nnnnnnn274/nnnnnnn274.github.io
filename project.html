@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1118">
+  <title>Project — Infern0Ware</title>
+  <meta name="description" content="Explore a project by Nnnnnnn274: what it does and the work behind it.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1118'/%3E%3Cpath d='M16 47V17h7l18 19V17h7v30h-7L23 28v19z' fill='%23ffad66'/%3E%3C/svg%3E">
+  <style>
+    :root{color-scheme:dark;--accent:#ffad66;--glow:#79432a;--bg:#0b1118;--surface:#151f29;--line:#344450;--text:#f4f7f7;--muted:#afbdc8}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}a{color:inherit;text-decoration:none}a:focus-visible{outline:3px solid var(--accent);outline-offset:5px}.wrap{width:min(100% - 48px,1160px);margin:auto}.bar{border-bottom:1px solid var(--line)}.bar-inner{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:750;letter-spacing:.02em}.back{color:var(--accent);font-size:.94rem}.hero{padding:55px 0 40px;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(280px,.88fr);gap:30px;align-items:stretch}.hero-copy{display:flex;flex-direction:column;justify-content:center;padding:24px 0}.eyebrow{color:var(--accent);font:700 .82rem/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.15em;text-transform:uppercase}.hero h1{font-size:clamp(3.1rem,7vw,6.2rem);line-height:.98;letter-spacing:-.065em;overflow-wrap:anywhere;margin:18px 0 24px}.lead{font-size:clamp(1.1rem,1.8vw,1.35rem);line-height:1.5;color:#d9e1e5;max-width:54ch;margin:0 0 27px}.actions{display:flex;flex-wrap:wrap;gap:10px}.button{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--accent);color:#091017;font-weight:750;padding:12px 17px;border-radius:8px}.button:hover{filter:brightness(1.1)}.outline{background:transparent;border:1px solid var(--line);color:var(--text)}.art{position:relative;isolation:isolate;min-height:350px;border:1px solid color-mix(in srgb,var(--accent) 44%,var(--line));border-radius:22px;overflow:hidden;background:radial-gradient(circle at 75% 25%,var(--glow),transparent 46%),linear-gradient(135deg,#18232d,#101820 65%)}.art:before{content:"";position:absolute;inset:8%;border:1px solid color-mix(in srgb,var(--accent) 32%,transparent);border-radius:inherit;transform:rotate(-7deg)}.art:after{content:"";position:absolute;inset:20%;border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);border-radius:inherit;transform:rotate(10deg)}.art-mark{position:absolute;inset:0;display:grid;place-items:center;font:900 clamp(8rem,18vw,15rem)/1 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:-.14em;color:var(--accent);text-shadow:0 0 65px var(--glow);opacity:.88;z-index:1}.art-caption{position:absolute;bottom:22px;left:24px;z-index:2;font:700 .77rem/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.16em;text-transform:uppercase;color:#e6eef1}.facts{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 38px}.fact{padding:8px 11px;border:1px solid var(--line);border-radius:7px;color:#d6dfe4;font:.83rem/1.3 ui-monospace,SFMono-Regular,Consolas,monospace}.content{display:grid;grid-template-columns:1fr 1fr;gap:28px;border-top:1px solid var(--line);padding-top:35px}.panel{padding:0 0 28px}.panel h2,.note h2{font-size:clamp(1.6rem,2.7vw,2.3rem);letter-spacing:-.045em;line-height:1.2;margin:8px 0 22px}.section-label{font:700 .75rem/1.3 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--accent);letter-spacing:.15em;text-transform:uppercase}.items{list-style:none;margin:0;padding:0}.items li{border-top:1px solid var(--line);padding:16px 0;color:#d2dce2}.items li:before{content:"↳";color:var(--accent);font-weight:700;margin-right:11px}.note{border-top:1px solid var(--line);padding:35px 0 50px;display:grid;grid-template-columns:1fr 1fr;gap:28px}.note p{color:var(--muted);margin:0;max-width:65ch}.more{border-top:1px solid var(--line);padding:27px 0 55px;display:flex;justify-content:space-between;gap:20px}.more a{color:var(--accent)}.footer{border-top:1px solid var(--line);padding:25px 0 40px;color:var(--muted);font-size:.9rem}
+    [data-style="ember"] .art{background:radial-gradient(circle at 58% 70%,#752b27,transparent 45%),linear-gradient(25deg,#19141a,#291e22)}
+    [data-style="aurora"] .art{background:radial-gradient(circle at 20% 80%,var(--glow),transparent 48%),radial-gradient(circle at 80% 18%,#24728a,transparent 40%),#15152d}.art{box-shadow:0 18px 70px #0003}
+    [data-style="block"] .art,[data-style="pixel"] .art{border-radius:3px;background:linear-gradient(90deg,#fff1 1px,transparent 1px),linear-gradient(#fff1 1px,transparent 1px),linear-gradient(145deg,var(--glow),#17251c);background-size:30px 30px,30px 30px,auto;box-shadow:12px 12px 0 #0009}[data-style="block"] .art:before,[data-style="pixel"] .art:before,[data-style="block"] .art:after,[data-style="pixel"] .art:after{border-radius:0}[data-style="block"] h1,[data-style="pixel"] h1{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:-.085em}
+    [data-style="circuit"] .art{background:repeating-linear-gradient(90deg,transparent 0 34px,#67d9ff19 35px 36px),repeating-linear-gradient(0deg,transparent 0 34px,#67d9ff19 35px 36px),radial-gradient(circle at 65% 35%,var(--glow),#102637 65%)}
+    [data-style="waves"] .art{background:repeating-radial-gradient(circle at 60% 52%,transparent 0 22px,color-mix(in srgb,var(--accent) 15%,transparent) 23px 24px),linear-gradient(145deg,var(--glow),#1b1726)}
+    [data-style="terminal"] .art{border-radius:7px;background:repeating-linear-gradient(0deg,#ffffff08 0 1px,transparent 1px 6px),linear-gradient(145deg,#101a1d,var(--glow))}[data-style="terminal"] .art-mark{font-weight:600}
+    [data-style="stripes"] .art{background:repeating-linear-gradient(135deg,#ffffff0c 0 2px,transparent 2px 28px),linear-gradient(145deg,var(--glow),#10202a)}
+    [data-style="minimal"] .art{background:linear-gradient(145deg,var(--glow),#151c26)}
+    @media(max-width:760px){.wrap{width:min(100% - 36px,1160px)}.hero{grid-template-columns:1fr;padding-top:35px}.hero-copy{padding:0}.art{min-height:280px;order:-1}.art-mark{font-size:9rem}.content,.note{grid-template-columns:1fr;gap:0}.note{padding-bottom:35px}.more{flex-direction:column}.hero h1{font-size:clamp(2.8rem,12vw,5rem)}}
+  </style>
+</head>
+<body>
+  <header class="bar"><div class="wrap bar-inner"><a class="brand" href="./index.html">Infern0Ware / Projects</a><a class="back" href="./index.html">← All projects</a></div></header>
+  <main class="wrap" id="page">
+    <section class="hero"><div class="hero-copy"><span class="eyebrow" id="category"></span><h1 id="name"></h1><p class="lead" id="lead"></p><div class="actions"><a class="button" id="github" target="_blank" rel="noopener noreferrer">View repository ↗</a><a class="button outline" href="./index.html">All projects</a></div></div><div class="art" aria-hidden="true"><span class="art-mark" id="mark"></span><span class="art-caption" id="art-caption"></span></div></section>
+    <div class="facts" id="facts"></div>
+    <div class="content"><section class="panel"><span class="section-label">The project</span><h2>What it does</h2><ul class="items" id="does"></ul></section><section class="panel"><span class="section-label">The work</span><h2>What I worked on</h2><ul class="items" id="work"></ul></section></div>
+    <section class="note"><div><span class="section-label">Context</span><h2>Roots & current state</h2></div><p id="note"></p></section>
+    <nav class="more" aria-label="Other projects"><a id="previous"></a><a id="next"></a></nav>
+  </main>
+  <footer class="footer"><div class="wrap">Infern0Ware · projects by Nnnnnnn274</div></footer>
+  <script src="./projects.js"></script>
+  <script>
+    const name = new URLSearchParams(location.search).get('repo');
+    const project = window.PROJECTS[name];
+    if (!project) { location.replace('./index.html'); }
+    else {
+      document.documentElement.dataset.style = project.style;
+      document.documentElement.style.setProperty('--accent', project.accent);
+      document.documentElement.style.setProperty('--glow', project.glow);
+      document.title = `${name} — Infern0Ware`;
+      document.querySelector('meta[name="description"]').content = project.summary;
+      for (const [id,value] of Object.entries({category:project.category,name,lead:project.lead,mark:project.mark,'art-caption':project.category,note:project.note})) document.getElementById(id).textContent=value;
+      document.getElementById('github').href=`https://github.com/Nnnnnnn274/${encodeURIComponent(name)}`;
+      for (const [id,items] of [['does',project.does],['work',project.work]]) {
+        const list=document.getElementById(id);
+        for(const item of items){const li=document.createElement('li');li.textContent=item;list.append(li);}
+      }
+      const names=Object.keys(window.PROJECTS);const index=names.indexOf(name);
+      for(const [id,other,label] of [['previous',names[(index-1+names.length)%names.length],'← Previous'],['next',names[(index+1)%names.length],'Next →']]){
+        const link=document.getElementById(id);link.href=`./project.html?repo=${encodeURIComponent(other)}`;link.textContent=`${label}: ${other}`;
+      }
+      fetch('./repos.json').then(r=>r.json()).then(repos=>{
+        const repo=repos.find(r=>r.name===name);if(!repo)return;
+        const labels=[repo.primaryLanguage?.name,repo.isFork?'Fork':null,repo.isArchived?'Archived':null,repo.stargazerCount?`${repo.stargazerCount} stars`:null].filter(Boolean);
+        const facts=document.getElementById('facts');for(const label of labels){const item=document.createElement('span');item.className='fact';item.textContent=label;facts.append(item);}
+      }).catch(()=>{});
+    }
+  </script>
+</body>
+</html>
