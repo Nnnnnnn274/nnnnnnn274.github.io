@@ -1028,69 +1028,175 @@ const snapshot = [
     topics: [],
   },
 ];
-// Render the field once per size. Pointer motion composites the finished canvas.
-const canvas = $("canvas");
-function drawField() {
-  const ctx = canvas.getContext("2d");
-  const scale = Math.min(devicePixelRatio, 2);
-  canvas.width = Math.round(canvas.clientWidth * scale);
-  canvas.height = Math.round(canvas.clientHeight * scale);
-  ctx.scale(canvas.width / 900, canvas.height / 650);
+// Cache the dense ribbons at display resolution. Only the small running
+// highlights need to be drawn on each frame.
+const canvas = $(".art canvas");
+const field = canvas.cloneNode();
+const sparks = canvas.cloneNode();
+canvas.className = "crimson";
+field.className = "emerald";
+sparks.className = "sparks";
+canvas.after(field, sparks);
+const motionButton = $("#motion");
+let paused = false;
+try {
+  paused = localStorage.getItem("infern0-motion") === "paused";
+} catch {}
+const still = () => paused || reduced.matches;
+let frameId = 0,
+  previousTime = 0,
+  phase = 0,
+  inView = false;
+const lights = sparks.getContext("2d");
+const trails = Array.from({ length: 24 }, (_, i) => ({
+  start: (i * 0.618034) % 1,
+  lane: 0.43 * Math.sin(7.5 * i),
+  speed: 0.045 + (i % 6) * 0.009,
+  radius: 1 + (i % 5) * 0.24,
+}));
+function ripple(now) {
+  if (previousTime) phase += Math.min(now - previousTime, 80) / 1000;
+  previousTime = now;
+  lights.clearRect(0, 0, sparks.width, sparks.height);
+  lights.save();
+  place(lights, sparks);
+  for (const star of trails) {
+    const u = (phase * star.speed + star.start) % 1;
+    const x = 900 * u;
+    const opacity = Math.min(1, Math.max(0, (u - 0.21) * 5), (1 - u) * 16);
+    if (!opacity) continue;
+    for (let j = 0; j < 7; j++) {
+      const px = x - j * 1.7,
+        y = heightAt(px, star.lane, false);
+      lights.globalAlpha = opacity * (1 - j / 7) ** 2;
+      lights.fillStyle = j ? "#4dffc6" : "#edfffa";
+      lights.beginPath();
+      lights.arc(px, y, star.radius * (1 - j / 9), 0, Math.PI * 2);
+      lights.fill();
+      if (!j) {
+        lights.globalAlpha = 0.16 * opacity;
+        lights.fillStyle = "#49ffc0";
+        lights.beginPath();
+        lights.arc(px, y, star.radius * 3, 0, Math.PI * 2);
+        lights.fill();
+      }
+    }
+  }
+  lights.restore();
+  frameId = requestAnimationFrame(ripple);
+}
+function syncField() {
+  cancelAnimationFrame(frameId);
+  previousTime = 0;
+  const running = inView && !still() && !document.hidden;
+  sparks.hidden = !running;
+  if (running) frameId = requestAnimationFrame(ripple);
+}
+function applyMotion() {
+  document.documentElement.classList.toggle("paused", still());
+  motionButton.hidden = reduced.matches;
+  const label = paused ? "Resume animations" : "Pause animations";
+  motionButton.title = label;
+  motionButton.setAttribute("aria-label", label);
+  if (still()) {
+    document.querySelectorAll(".project, .art canvas").forEach((el) => (el.style.transform = ""));
+    for (const a of document.getAnimations()) if (!a.animationName && !a.transitionProperty) a.cancel();
+  }
+  syncField();
+}
+motionButton.onclick = () => {
+  paused = !paused;
+  try {
+    localStorage.setItem("infern0-motion", paused ? "paused" : "playing");
+  } catch {}
+  applyMotion();
+  // Resuming motion should not repeat the entrance of already visible text.
+  if (!paused) {
+    for (const animation of document.getAnimations()) {
+      if (animation.animationName && animation.effect.getTiming().iterations === 1) animation.finish();
+    }
+  }
+};
+reduced.addEventListener("change", applyMotion);
+document.addEventListener("visibilitychange", syncField);
+applyMotion();
+const visibleMotion = new IntersectionObserver((entries) => {
+  for (const item of entries) {
+    item.target.classList.toggle("in-view", item.isIntersecting);
+    if (item.target === field.parentElement) {
+      inView = item.isIntersecting;
+      syncField();
+    }
+  }
+});
+visibleMotion.observe(field.parentElement);
+function place(ctx, surface) {
+  ctx.scale(surface.width / 900, surface.height / 650);
   if (mobile.matches) {
     ctx.translate(-80, 65);
     ctx.scale(1.09, 0.75);
   }
+}
+function heightAt(x, t, red) {
+  const { sin, cos } = Math;
+  const a = x / 900;
+  const drift = sin(9 * a - 2 + t * 2);
+  return red
+    ? 365 + 87 * sin(8 * a + 2.6 + t * 0.9) + 86 * t * cos(9 * a) + 24 * sin(12 * a + t * 3)
+    : 298 +
+        110 * sin(9.8 * a + 0.1 + t * 2.35) -
+        126 * a ** 5 +
+        175 * t * cos(9 * a - 2) +
+        60 * sin(13 * a + 1.6 + t * 3.1) +
+        16 * drift;
+}
+function drawField(surface, crimson) {
+  const ctx = surface.getContext("2d");
+  const scale = Math.min(devicePixelRatio, 2, 2200 / canvas.clientWidth);
+  surface.width = Math.round(canvas.clientWidth * scale);
+  surface.height = Math.round(canvas.clientHeight * scale);
+  place(ctx, surface);
   let seed = 17;
   const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const { sin, cos } = Math;
-  for (let n = 0; n < 560; n++) {
-    const x = random() * 900,
-      y = random() * 650;
-    const size = random() ** 4 * 1.6 + 0.4;
-    ctx.fillStyle = random() > 0.9 ? "#ff466e" : "#64ffcc";
-    ctx.globalAlpha = random() * 0.68;
-    ctx.fillRect(x, y, size, size);
-  }
-  for (const [x, y] of [
-    [288, 167],
-    [520, 107],
-    [773, 211],
-    [413, 515],
-    [840, 502],
-    [174, 366],
-    [638, 552],
-  ]) {
-    ctx.globalAlpha = 0.6;
-    ctx.fillStyle = "#56e6b3";
-    ctx.fillRect(x - 4, y, 9, 1);
-    ctx.fillRect(x, y - 4, 1, 9);
+  if (!crimson) {
+    for (let n = 0; n < 560; n++) {
+      const x = random() * 900,
+        y = random() * 650;
+      const size = random() ** 4 * 1.6 + 0.4;
+      ctx.fillStyle = random() > 0.9 ? "#ff466e" : "#64ffcc";
+      ctx.globalAlpha = random() * 0.68;
+      ctx.fillRect(x, y, size, size);
+    }
+    for (const [x, y] of [
+      [288, 167],
+      [520, 107],
+      [773, 211],
+      [413, 515],
+      [840, 502],
+      [174, 366],
+      [638, 552],
+    ]) {
+      ctx.globalAlpha = 0.6;
+      ctx.fillStyle = "#56e6b3";
+      ctx.fillRect(x - 4, y, 9, 1);
+      ctx.fillRect(x, y - 4, 1, 9);
+    }
   }
   function wave(red) {
     const lines = red ? 46 : 114;
-    function height(x, t) {
-      const a = x / 900;
-      const drift = sin(9 * a - 2 + t * 2);
-      return red
-        ? 365 + 87 * sin(8 * a + 2.6 + t * 0.9) + 86 * t * cos(9 * a) + 24 * sin(12 * a + t * 3)
-        : 298 +
-            110 * sin(9.8 * a + 0.1 + t * 2.35) -
-            126 * a ** 5 +
-            175 * t * cos(9 * a - 2) +
-            60 * sin(13 * a + 1.6 + t * 3.1) +
-            16 * drift;
-    }
     const rgb = red ? "255,28,67" : "26,248,157";
     ctx.globalCompositeOperation = "lighter";
     for (let row = 0; row < lines; row++) {
       const t = row / lines - 0.5;
       ctx.beginPath();
-      for (let x = 0; x <= 900; x += 2) ctx.lineTo(x, height(x, t));
+      for (let x = 0; x <= 900; x += 2) ctx.lineTo(x, heightAt(x, t, red));
       ctx.lineWidth = row % 12 === 0 ? 1.1 : 0.7;
       ctx.strokeStyle = "rgb(" + rgb + ")";
       ctx.globalAlpha = (red ? 0.26 : 0.315) * (0.66 + 0.34 * cos(t * 5)) * (0.6 + random() * 0.7);
       ctx.stroke();
       for (let x = random() * 5; x < 900; x += 5) {
-        const y = height(x, t),
+        const y = heightAt(x, t, red),
           size = 0.45 + random() * 1.1;
         ctx.globalAlpha = random() * 0.98;
         ctx.fillStyle = ctx.strokeStyle;
@@ -1102,8 +1208,7 @@ function drawField() {
       }
     }
   }
-  wave(true);
-  wave(false);
+  wave(crimson);
   ctx.globalAlpha = 1;
   ctx.globalCompositeOperation = "destination-in";
   const gradient = ctx.createLinearGradient(0, 0, 900, 0);
@@ -1113,19 +1218,33 @@ function drawField() {
   ctx.fillStyle = gradient;
   ctx.fillRect(0, -150, 1000, 1100);
 }
-new ResizeObserver(drawField).observe(canvas);
+let fieldSize = "";
+new ResizeObserver(() => {
+  const size = [canvas.clientWidth, canvas.clientHeight, devicePixelRatio, mobile.matches].join(":");
+  if (!canvas.clientWidth || size === fieldSize) return;
+  fieldSize = size;
+  drawField(canvas, true);
+  drawField(field, false);
+  sparks.width = canvas.clientWidth;
+  sparks.height = canvas.clientHeight;
+}).observe($(".art"));
 let drift;
 $(".hero").addEventListener("pointermove", (e) => {
-  if (!pointer.matches || reduced.matches || mobile.matches) return;
+  if (!pointer.matches || still() || mobile.matches) return;
   const r = canvas.parentElement.getBoundingClientRect();
   const x = (e.clientX / r.width - 0.5) * 24,
     y = ((e.clientY - r.top) / r.height - 0.5) * 31;
   cancelAnimationFrame(drift);
-  drift = requestAnimationFrame(
-    () => (canvas.style.transform = `scale(1.04) translate3d(${x}px,${y}px,0)`),
-  );
+  drift = requestAnimationFrame(() => {
+    if (!still())
+      for (const layer of [canvas, field, sparks])
+        layer.style.transform = `scale(1.04) translate3d(${x}px,${y}px,0)`;
+  });
 });
-$(".hero").addEventListener("pointerleave", () => (canvas.style.transform = ""));
+$(".hero").addEventListener("pointerleave", () => {
+  cancelAnimationFrame(drift);
+  for (const layer of [canvas, field, sparks]) layer.style.transform = "";
+});
 
 // Vector badges use independent lighting, beveled edges and a shared perspective.
 function artwork(i) {
@@ -1652,7 +1771,7 @@ const reveal =
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
           reveal.unobserve(entry.target);
-          if (!reduced.matches)
+          if (!still())
             entry.target.animate(
               [
                 { opacity: 0, transform: "translateY(16px)" },
@@ -1674,13 +1793,15 @@ $("#showcase").innerHTML = featured
       `<article class="project" style="--wash:${f.color}18;--glow:${f.color}33">${artwork(i)}<h3><a href="${projectURL(f.name)}">${f.title}</a></h3><a class="out" href="${profile}/${f.name}" aria-label="View ${f.title} on GitHub">${icon("out")}</a><p>${f.description}</p><div class="tags">${language(f.language)}<span>${f.tag}</span></div></article>`,
   )
   .join("");
+document.querySelectorAll(".project, #detail, .intro").forEach((el) => visibleMotion.observe(el));
 document.querySelectorAll("article").forEach((card) => reveal?.observe(card));
 document.querySelectorAll(".project").forEach((card) => {
   let frame;
   card.onpointermove = (e) => {
-    if (!pointer.matches || reduced.matches) return;
+    if (!pointer.matches || still()) return;
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => {
+      if (still()) return;
       const bounds = card.getBoundingClientRect(),
         x = e.clientX - bounds.left,
         y = e.clientY - bounds.top;
@@ -1987,6 +2108,7 @@ function commands() {
     ["book", "Jump to repositories", () => jump("repositories")],
     ["code", "Jump to tech stack", () => jump("stack")],
     ["github", "Copy GitHub profile link", copy],
+    ...(reduced.matches ? [] : [["layers", motionButton.title, () => motionButton.click()]]),
     ...categories.map((label, i) => [
       "search",
       "Filter repositories · " + label,
@@ -2064,7 +2186,10 @@ document.addEventListener("keydown", (e) => {
   }
 });
 const links = Array.from(document.querySelectorAll(".links a"));
+const reading = $(".reading");
 function activeSection() {
+  const range = document.documentElement.scrollHeight - innerHeight;
+  reading.style.transform = "scaleX(" + Math.max(0, Math.min(1, scrollY / Math.max(1, range))) + ")";
   const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 3;
   const current = !detail.hidden
     ? links[1]
@@ -2073,11 +2198,13 @@ function activeSection() {
       : links.filter((a) => $(a.hash).getBoundingClientRect().top <= 155).at(-1);
   for (const link of links) {
     link.classList.toggle("active", link === current);
-    if (link === current) link.setAttribute("aria-current", "location");
-    else link.removeAttribute("aria-current");
+    if (link === current) {
+      if (!link.hasAttribute("aria-current")) link.setAttribute("aria-current", "location");
+    } else link.removeAttribute("aria-current");
   }
 }
 window.addEventListener("scroll", activeSection, { passive: true });
+new ResizeObserver(activeSection).observe(document.body);
 window.addEventListener("online", refresh);
 setInterval(() => {
   for (const time of document.querySelectorAll("time")) time.textContent = relative(time.dateTime);

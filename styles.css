@@ -1595,3 +1595,444 @@ small {
 .eyebrow {
   color: color-mix(in srgb, var(--accent) 80%, white);
 }
+/* Motion controls and scroll feedback */
+nav {
+  position: relative;
+}
+.reading {
+  position: absolute;
+  inset: auto 16px -1px;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, #10b98177, #34d399 92%, #a5ffdc);
+  box-shadow: 0 0 9px #22c58b4d;
+  border-radius: 4px;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+#motion {
+  height: 36px;
+  width: 36px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  margin-left: 24px;
+  color: var(--mint);
+  border-radius: 10px;
+}
+#motion:hover {
+  background: #10b98114;
+}
+#motion span {
+  display: flex;
+  align-items: center;
+  gap: 2.5px;
+  height: 18px;
+}
+#motion i {
+  display: block;
+  background: currentColor;
+  border-radius: 4px;
+  width: 2px;
+  height: 11px;
+  animation: levels 1.4s ease-in-out infinite alternate;
+}
+#motion i:nth-child(2) {
+  height: 18px;
+  animation-delay: -0.8s;
+}
+#motion i:nth-child(3) {
+  height: 14px;
+  animation-delay: -1.3s;
+}
+#motion i:last-child {
+  height: 9px;
+  animation-delay: -0.45s;
+}
+.paused #motion i {
+  height: 3px;
+  background: var(--soft);
+}
+#quick {
+  margin-left: 10px;
+}
+@keyframes levels {
+  0% {
+    transform: scaleY(0.4);
+  }
+  42% {
+    transform: scaleY(1);
+  }
+  70% {
+    transform: scaleY(0.5);
+  }
+  100% {
+    transform: scaleY(0.8);
+  }
+}
+@media (max-width: 960px) {
+  #motion {
+    margin-left: 10px;
+  }
+  #quick {
+    margin-left: 4px;
+  }
+}
+@media (max-width: 700px) {
+  #motion {
+    width: 30px;
+    margin-left: 0;
+  }
+  #quick {
+    margin-left: 4px;
+  }
+  .reading {
+    inset-inline: 13px;
+  }
+}
+@media (max-width: 380px) {
+  nav .btn svg {
+    display: none;
+  }
+  nav .btn {
+    padding-inline: 9px;
+  }
+  #quick {
+    margin-inline: 2px 6px;
+  }
+}
+@media (max-width: 340px) {
+  .logo {
+    gap: 4px;
+    font-size: 15px;
+  }
+  .logo svg {
+    width: 20px;
+  }
+  #motion {
+    width: 26px;
+  }
+  nav {
+    padding-inline: 8px;
+  }
+}
+
+/* Slow ambient motion, with shorter timing for direct interaction */
+@keyframes signal {
+  0% {
+    opacity: 0.75;
+    transform: scale(0.6);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+@keyframes swell {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+    scale: 1.04 1;
+  }
+  32% {
+    translate: -2% -2.6%;
+    rotate: 2.5deg;
+    scale: 1.11 0.92;
+  }
+  68% {
+    translate: 1% 2.4%;
+    rotate: -2deg;
+    scale: 1.06 1.12;
+  }
+}
+@keyframes undertow {
+  0%,
+  100% {
+    translate: -1% 0;
+    rotate: 0deg;
+    scale: 1.05 1;
+  }
+  36% {
+    translate: 1.5% 3.8%;
+    rotate: -4deg;
+    scale: 1.11 1.12;
+  }
+  75% {
+    translate: -2% -3%;
+    rotate: 3deg;
+    scale: 1.13 0.89;
+  }
+}
+.art .emerald,
+.art .sparks {
+  mix-blend-mode: screen;
+}
+html.paused .actions .primary:after,
+html.paused .status i:before {
+  display: none;
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(3px) rotate(-0.6deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(1deg);
+  }
+}
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes halo {
+  0%,
+  100% {
+    transform: scale(0.93);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.07);
+    opacity: 1;
+  }
+}
+@keyframes pop {
+  from {
+    transform: translateY(10px) scale(0.96);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes veil {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes glint {
+  0%,
+  20% {
+    transform: translateX(-160%) skewX(-20deg);
+  }
+  72%,
+  100% {
+    transform: translateX(420%) skewX(-20deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .art.in-view .emerald,
+  .art.in-view .sparks {
+    animation: swell 13s ease-in-out infinite;
+  }
+  .art.in-view .crimson {
+    animation: undertow 16s ease-in-out infinite;
+  }
+  .status i {
+    position: relative;
+  }
+  .intro.in-view .status i:before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: 50%;
+    border: 1px solid var(--mint);
+    animation: signal 2.8s ease-out infinite;
+  }
+  .intro .status,
+  .actions,
+  .stats > div {
+    animation: rise 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .actions {
+    animation-delay: 0.26s;
+  }
+  .stats > div {
+    animation-delay: 0.34s;
+  }
+  .stats > div:nth-child(2) {
+    animation-delay: 0.41s;
+  }
+  .stats > div:nth-child(3) {
+    animation-delay: 0.48s;
+  }
+  .actions .primary {
+    position: relative;
+    overflow: hidden;
+  }
+  .actions .primary:after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 36%;
+    background: linear-gradient(90deg, transparent, #ffffff55, transparent);
+    animation: glint 1.65s 0.55s both;
+    pointer-events: none;
+  }
+  .project.in-view .visual > svg,
+  #detail.in-view .visual > svg,
+  #detail.in-view .orb > div {
+    animation: bob 6s ease-in-out infinite;
+  }
+  .project:nth-child(2) .visual > svg {
+    animation-delay: -2.2s;
+  }
+  .project:nth-child(3) .visual > svg {
+    animation-delay: -4.4s;
+  }
+  .visual,
+  .project .out,
+  .repo .project-mark,
+  .resources svg,
+  .related svg,
+  .trail svg,
+  .actions svg,
+  .heading a svg,
+  .logo svg,
+  #stack article > svg {
+    transition: transform 0.45s var(--spring);
+  }
+  .project:is(:hover, :focus-within) .visual {
+    transform: scale(1.055);
+  }
+  .project:hover .out,
+  .resources a:hover svg:not(.right) {
+    transform: translate(2px, -2px);
+  }
+  .resources a:hover .right,
+  .related:hover .right,
+  .heading a:hover .right {
+    transform: translateX(4px) rotate(-90deg);
+  }
+  .trail a:hover .back {
+    transform: translateX(-4px) rotate(90deg);
+  }
+  .actions .primary:hover svg {
+    transform: translateY(3px);
+  }
+  .repo:hover .project-mark,
+  .logo:hover svg,
+  #stack article:hover > svg {
+    transform: rotate(-8deg) scale(1.12);
+  }
+  .actions .btn:active,
+  .project:active,
+  .repo:active,
+  #filters button:active {
+    scale: 0.98;
+  }
+  .links a {
+    position: relative;
+  }
+  .links a:after {
+    content: "";
+    position: absolute;
+    bottom: -7px;
+    left: 0;
+    right: 0;
+    height: 1.5px;
+    background: var(--mint);
+    border-radius: 4px;
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+  }
+  .links a:hover:after,
+  .links a.active:after {
+    transform: scaleX(1);
+  }
+  #detail.in-view .orb:after {
+    animation: orbit 44s linear infinite;
+  }
+  #detail.in-view .orb:before {
+    animation: halo 6s ease-in-out infinite;
+  }
+  .cover-art {
+    animation: pop 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .cover-text > *,
+  .project-bar,
+  .story,
+  .project-grid aside {
+    animation: rise 0.58s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .cover-text h1 {
+    animation-delay: 0.06s;
+  }
+  .cover-text p {
+    animation-delay: 0.11s;
+  }
+  .cover-text .tags {
+    animation-delay: 0.15s;
+  }
+  .project-bar {
+    animation-delay: 0.18s;
+  }
+  .story {
+    animation-delay: 0.22s;
+  }
+  .project-grid aside {
+    animation-delay: 0.26s;
+  }
+  dialog[open]::backdrop {
+    animation: veil 0.18s ease-out;
+  }
+  .option {
+    transition: background 0.12s;
+  }
+  #toast:not(:empty) {
+    animation: veil 0.2s ease-out;
+  }
+}
+html.paused {
+  scroll-behavior: auto;
+}
+html.paused *,
+html.paused *:before,
+html.paused *:after,
+html.paused dialog::backdrop {
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  #motion {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .actions .btn,
+  .project,
+  .repo,
+  #filters button {
+    transition-property: transform, scale, border-color, background, color;
+    transition-duration: 0.32s, 0.18s, 0.24s, 0.24s, 0.2s;
+  }
+  .project .visual::after,
+  .cover-art .visual::after {
+    content: "";
+    position: absolute;
+    inset: 10% 27%;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(closest-side, var(--glow), transparent);
+    mix-blend-mode: screen;
+    opacity: 0.5;
+  }
+  .project.in-view .visual::after,
+  #detail.in-view .visual::after {
+    animation: halo 6s ease-in-out infinite;
+  }
+  .project:nth-child(2).in-view .visual > svg,
+  .project:nth-child(2).in-view .visual::after {
+    animation-delay: -2.2s;
+  }
+  .project:nth-child(3).in-view .visual > svg,
+  .project:nth-child(3).in-view .visual::after {
+    animation-delay: -4.4s;
+  }
+}
