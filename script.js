@@ -25,8 +25,8 @@ const featured = [
   },
   {
     name: "Bluestone-MCBE-Add-on",
-    title: "Minecraft Add-ons",
-    description: "Custom blocks and scripting experiments for Minecraft Bedrock Edition.",
+    title: "Bluestone",
+    description: "A Minecraft Bedrock add-on with blue circuits, lamps and logic gates.",
     language: "JavaScript",
     tag: "Bedrock",
     color: "#83e84a",
@@ -1183,7 +1183,400 @@ const escapeHTML = (value) =>
     (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char],
   );
 const clean = (str) => str.toLowerCase().trim();
+const catalog = new Map(
+  Object.entries({
+    "a-cyanide-js-repo": {
+      title: "Cyanide JS",
+      type: "iOS · Project outline",
+      tags: "JavaScript,Cyanide",
+      color: "56ddac",
+      summary: "An outline for a collection of JavaScript tweaks for Cyanide.",
+      heading: "Project scope",
+      body: "The README identifies iOS as the target and Cyanide as the platform. This repository currently contains only that short introduction.",
+      heading2: "Where the scripts live",
+      body2: "The separate cyanide-repo project contains the tweak catalog and four JavaScript files.",
+      related: "cyanide-repo",
+      path: "M8 6 2 12l6 6M16 6l6 6-6 6M14 3l-4 18",
+    },
+    "bluestone-mcbe-add-on": {
+      title: "Bluestone",
+      type: "Minecraft · Bedrock add-on",
+      tags: "Bedrock,JavaScript,Logic gates",
+      color: "54bcff",
+      summary:
+        "A blue circuit system for Minecraft Bedrock with its own power sources, wiring and logic gates.",
+      heading: "Two ways to carry power",
+      body: "Bluestone dust carries a separate signal. A connector links the blue network to redstone, so both can be part of the same build.",
+      heading2: "Inside the pack",
+      body2:
+        "A simulation pack handles power, a behavior pack defines the blocks, and a resource pack supplies their textures. The block set includes lamps, splitters and seven logic gates.",
+      related: "minecraft-ios-mod",
+      path: "M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5M12 12v10",
+    },
+    "coretrust-18-research": {
+      title: "CoreTrust 18 Research",
+      type: "iOS · Static analysis",
+      tags: "Python,Mach-O,GitHub Actions",
+      color: "62d8ef",
+      summary:
+        "A Python tool for studying the structure of Apple code signatures without running the binaries.",
+      heading: "What it reads",
+      body: "The parser records Mach-O header fields, load commands and the layout of embedded signature data. Synthetic samples make the results repeatable in tests.",
+      heading2: "What it can tell you",
+      body2:
+        "The output describes the file structure. It cannot determine whether iOS would trust a particular signature.",
+      related: "ios-sandbox-lab",
+      path: "M12 2 3 6v6q0 6 9 10 9-4 9-10V6ZM8 12l3 3 5-6",
+    },
+    "cve-2026-20687-applejpegdriver-uaf": {
+      title: "AppleJPEGDriver research",
+      type: "iOS · Research fork",
+      tags: "CVE-2026-20687,AppleJPEGDriver",
+      color: "ff7997",
+      summary: "Johnny Franks’ research on a memory lifetime issue in Apple’s JPEG driver.",
+      heading: "Research record",
+      body: "The upstream write-up tracks an image decoding issue under CVE-2026-20687. The identifier connects the technical report to Apple’s security documentation.",
+      heading2: "Attribution",
+      body2:
+        "Johnny Franks published the original investigation. This repository preserves a fork of that work alongside other Apple platform research.",
+      related: "CoreTrust-18-Research",
+      path: "M3 4h18v16H3ZM3 16l5-5 5 5 3-3 5 5M16 8h1",
+      parent: "0xjohnnydev/CVE-2026-20687-AppleJPEGDriver-UAF",
+    },
+    "cyanide-repo": {
+      title: "Cyanide tweaks",
+      type: "iOS · Script collection",
+      tags: "JavaScript,JSON,Cyanide",
+      color: "51e5b4",
+      summary:
+        "Four scripts for changing system colors, status bar elements, Today View and icon motion.",
+      heading: "Appearance controls",
+      body: "System Colors groups label, background and tint options. Status Bar Cleaner focuses on the information visible at the top of the screen.",
+      heading2: "How the collection works",
+      body2:
+        "The tweaks.json catalog pairs each script with a title, version, symbol and author. Icon Shake and Disable Today View round out the collection.",
+      related: "Infern0",
+      path: "M3 6h6m4 0h8M3 12h12m4 0h2M3 18h3m4 0h11M9 4h4v4H9ZM15 10h4v4h-4ZM6 16h4v4H6Z",
+      source: "tweaks.json",
+    },
+    hd0g: {
+      title: "HD0g",
+      type: "iOS · File utilities",
+      tags: "Objective-C,File management,hotd0g",
+      color: "ffa67a",
+      summary: "An experimental iOS file manager and customization project derived from hotd0g.",
+      heading: "Interface direction",
+      body: "HD0g’s project description emphasizes a simpler native interface for file management and customization on an iPhone.",
+      heading2: "Project history",
+      body2:
+        "The repository retains the original hotd0g README and a proof-of-concept directory. Its stated interface goals are still experimental.",
+      related: "Plumbum",
+      path: "M2 5h8l2 3h10v12H2ZM2 10h20",
+      parent: "lostfnm/hotd0g",
+    },
+    infern0: {
+      title: "Infern0",
+      type: "iOS · System toolbox",
+      tags: "Objective-C,Cyanide,SpringBoard",
+      color: "ff4164",
+      summary: "A continuation of Cyanide that brings iPhone tweaks and system utilities into one app.",
+      heading: "Live customization",
+      body: "Many visual changes apply to the current SpringBoard session. The app brings configuration and tweak controls together in a single native interface.",
+      heading2: "Session or persistent",
+      body2:
+        "Some tools change files that survive a restart. Infern0 flags those separately and includes restoration guidance. The project is experimental.",
+      related: "cyanide-repo",
+      path: "M10 2Q20 9 17 13L20 9Q25 21 12 22 1 21 4 9L8 13Q12 8 10 2Z",
+      parent: "0xjohnnydev/cyanide",
+    },
+    "ios-sandbox-lab": {
+      title: "iOS Sandbox Lab",
+      type: "iOS · Firmware research",
+      tags: "Python,IPSW,iPhone 16",
+      color: "8cdfff",
+      summary: "Read-only comparisons of iPhone 16 firmware manifests across iOS builds.",
+      heading: "A controlled comparison",
+      body: "The lab focuses on one device family, iPhone17,3 with the A18 chip. It compares BuildManifest entries from iOS 27.0.1 and 27.2.",
+      heading2: "Reading the report",
+      body2:
+        "A difference identifies a component worth reviewing. The report alone cannot establish that a security bug existed or was fixed.",
+      related: "CoreTrust-18-Research",
+      path: "M9 2h6M10 2v7L3 21h18L14 9V2M7 15h10",
+    },
+    itemzflow: {
+      title: "Itemzflow",
+      type: "Tools · Console software",
+      tags: "PlayStation 4,Game library,Home menu",
+      color: "87abff",
+      summary: "An alternative PS4 home menu and game library from the Itemzflow project.",
+      heading: "Library interface",
+      body: "Itemzflow brings game browsing and management into a console interface. The repository includes both the application and its media assets.",
+      heading2: "Project structure",
+      body2:
+        "The upstream project separates its loader, background service and main interface into distinct directories. This fork keeps those pieces together.",
+      related: "sm64-port",
+      path: "M7 7h10q4 0 5 12l-6-4H8l-6 4Q3 7 7 7ZM6 11h4m-2-2v4m7-2h1m2-1v1",
+      parent: "LightningMods/Itemzflow",
+    },
+    "jb-try-not-jb-yet": {
+      title: "JB-Try-not-JB-yet",
+      type: "iOS · Research fork",
+      tags: "CVE-2026-112611,CoreGraphics,VideoToolbox",
+      color: "ff8a93",
+      summary: "A fork of Rust505’s research on Apple graphics and video processing.",
+      heading: "Subject of the report",
+      body: "The original project documents CVE-2026-112611 and related Apple media framework research. The CVE number identifies the CoreGraphics issue.",
+      heading2: "Scope",
+      body2:
+        "This is a research archive with an upstream technical report. The repository name does not indicate a finished jailbreak release.",
+      related: "CVE-2026-20687-AppleJPEGDriver-UAF",
+      path: "M4 3h12l4 4v14H4ZM14 3v6h6M8 13h8m-8 4h5",
+      parent: "Rust505/CVE-2026-112611",
+    },
+    levilaunchios: {
+      title: "LeviLaunchios",
+      type: "Minecraft · Launcher fork",
+      tags: "Bedrock,Java,Gradle",
+      color: "80dd90",
+      summary: "An iOS port project based on LeviLauncher, a Minecraft Bedrock launcher for Android.",
+      heading: "Where it starts",
+      body: "The upstream Android project uses Java and Gradle. This fork retains its app module, documentation and examples.",
+      heading2: "Port status",
+      body2:
+        "The repository description identifies iOS as the target. Its README still describes Android, so a working iPhone release remains unconfirmed.",
+      related: "minecraft-ios-mod",
+      path: "M4 4l16 8-16 8 4-8ZM8 12h12",
+      parent: "LiteLDev/LeviLauncher-Android",
+    },
+    mariomc: {
+      title: "MarioMC",
+      type: "Minecraft · Java Edition",
+      tags: "Rust,Pomme,Java Edition",
+      color: "f49b6a",
+      summary: "A fork of Pomme, a Minecraft Java Edition client written from scratch in Rust.",
+      heading: "Two ways to play",
+      body: "Pomme supports connections to vanilla servers and runs single-player worlds through an embedded Rust server.",
+      heading2: "Client code",
+      body2:
+        "The project uses a Cargo workspace alongside a web tooling setup. The upstream Pomme team maintains the original client and contributor guide.",
+      related: "LeviLaunchios",
+      path: "M3 6h18v12H3ZM6 10l3 2-3 2M12 14h5M9 21h6",
+      parent: "PommeMC/Client",
+    },
+    "minecraft-ios-mod": {
+      title: "Minecraft iOS Mod",
+      type: "Minecraft · Native client",
+      tags: "C++17,CMake,Objective-C++",
+      color: "7be1bc",
+      summary: "A native Minecraft client loader project targeting iOS.",
+      heading: "Client interface",
+      body: "The source tree separates client UI management from network and platform integration. The project also includes a dedicated API directory.",
+      heading2: "Build structure",
+      body2:
+        "CMake defines the MinecraftClientLoader target and selects C++17 and C11. Objective-C++ files bridge parts of the project to iOS.",
+      related: "Bluestone-MCBE-Add-on",
+      path: "M8 2h8v4h5v12h-5v4H8v-4H3V6h5ZM8 10h8v4H8Z",
+      source: "CMakeLists.txt",
+    },
+    misakareborn: {
+      title: "misakaReborn",
+      type: "iOS · Customization fork",
+      tags: "Swift,Xcode,Interface design",
+      color: "c797ff",
+      summary:
+        "A fork of the misaka customization app with a Swift interface and native iOS components.",
+      heading: "Inside the app",
+      body: "The Xcode project organizes the application, root views, shared library code and asset catalogs in separate directories.",
+      heading2: "Documentation",
+      body2:
+        "The short upstream README focuses on refreshing the interface after a change. It provides limited information about supported devices.",
+      related: "P1ck4x3",
+      path: "M4 18V6l8 9 8-9v12M4 21h16",
+      parent: "YUPA-TT/misakaReborn",
+    },
+    "nnnnnnn274.github.io": {
+      title: "Infern0Ware",
+      type: "Tools · Portfolio",
+      tags: "HTML,CSS,JavaScript",
+      color: "46e9ad",
+      summary:
+        "The GitHub Pages site you’re browsing, built with three static files and the GitHub REST API.",
+      heading: "Live project data",
+      body: "The explorer combines public repository data with individually written project pages. Search works across repository names, topics and descriptions.",
+      heading2: "Built for interruptions",
+      body2:
+        "An embedded snapshot keeps project browsing available when GitHub is unreachable. The artwork uses SVG and canvas, and the fonts are embedded in CSS.",
+      related: "Paperword",
+      path: "M2 4h20v16H2ZM2 9h20M6 6.5h.2M9 6.5h.2M6 13h5v4H6Zm8 0h4m-4 4h4",
+    },
+    p1ck4x3: {
+      title: "P1ck4x3",
+      type: "iOS · Personalization",
+      tags: "Swift,Eagle,Aura",
+      color: "35edbd",
+      summary:
+        "An iPhone personalization toolbox for wallpapers, passcode keys, Wallet cards and the Home Screen.",
+      heading: "Aura effects",
+      body: "Aura adds glow and outline controls for the Dynamic Island, Dock and icons on the current Home Screen page.",
+      heading2: "Compatibility",
+      body2:
+        "The project documents testing primarily on an iPhone 16 Pro running iOS 18.6.2. Available effects vary by device and system version.",
+      related: "Infern0",
+      path: "M4 20 17 7M5 4Q18 2 20 18Q16 7 5 4Z",
+      parent: "leonardob8777-bit/Eagle",
+    },
+    paperword: {
+      title: "Paperword",
+      type: "Tools · Documents",
+      tags: "PDF,DOCX,JavaScript",
+      color: "89baff",
+      summary: "A browser workspace for converting PDF text to Word and editing documents locally.",
+      heading: "From PDF to Word",
+      body: "Paperword extracts selectable PDF text into an editable DOCX. Its PDF editor also supports notes, page rotation, removal and reordering.",
+      heading2: "Local editing",
+      body2:
+        "Open a Word file or start with a blank document. Formatting includes headings, lists and alignment. The browser handles the files locally.",
+      related: "nnnnnnn274.github.io",
+      path: "M5 2h10l4 4v16H5ZM14 2v6h5M8 12h8m-8 4h8m-8 3h4",
+    },
+    plumbum: {
+      title: "Plumbum",
+      type: "iOS · Experimental toolbox",
+      tags: "Objective-C,Xcode,GitHub Actions",
+      color: "b09aff",
+      summary: "An iPhone and iPad customization toolbox exploring repository-based tweaks.",
+      heading: "Repository support",
+      body: "Plumbum’s goal is to bring tweak repositories into an iOS customization app. The source includes a native Xcode project and automated builds.",
+      heading2: "Current limits",
+      body2:
+        "The README marks features as broken. Treat the published code as work in progress, even when a build is available.",
+      related: "Infern0",
+      path: "M12 2 3 7l9 5 9-5ZM3 12l9 5 9-5M3 17l9 5 9-5",
+    },
+    restore: {
+      title: "ReStore",
+      type: "iOS · App management",
+      tags: "Swift,SideStore,LiveContainer",
+      color: "64cbff",
+      summary: "An independent continuation of SideStore that pairs app management with LiveContainer.",
+      heading: "Two workspaces",
+      body: "A persistent control switches between LiveContainer and ReStore. The ReStore side groups news, sources, app browsing, installed apps and signing settings.",
+      heading2: "Account management",
+      body2:
+        "The app supports multiple Apple accounts. It remembers which account belongs to each app when refreshing the library.",
+      related: "Stikjit_Sidestore_Repo",
+      path: "M4 11V5h6M4 10a8 8 0 1 1 1 7M12 8v5l3 2",
+    },
+    shehehehhd: {
+      title: "WriteToSymlinked source",
+      type: "iOS · Unofficial catalog",
+      tags: "JSON,App metadata,Version 1.0",
+      color: "e6a3cf",
+      summary: "A single-entry app catalog stored in the repository named shehehehhd.",
+      heading: "Catalog entry",
+      body: "The JSON file identifies writetosymlinked as the featured app and records its bundle identifier and version 1.0.",
+      heading2: "What’s included",
+      body2:
+        "This repository holds the unofficial listing and its display metadata. The underlying application is maintained separately.",
+      related: "uhh",
+      path: "M10 14l4-4M9 8l3-3a5 5 0 0 1 7 7l-3 3M15 16l-3 3a5 5 0 0 1-7-7l3-3",
+      source: "writetosymlinked unofficial .json",
+    },
+    "sm64-port": {
+      title: "sm64-port",
+      type: "Tools · Game port",
+      tags: "Nintendo 64,Linux,Windows",
+      color: "ffc566",
+      summary: "A fork of the Super Mario 64 decompilation project with native desktop targets.",
+      heading: "Regional editions",
+      body: "The original project tracks Japanese, US, European and Shindou editions. Documentation and naming work cover the game’s code and data structures.",
+      heading2: "Desktop targets",
+      body2:
+        "The project supports Linux and Windows alongside Nintendo 64. Game assets are incomplete in the repository and require a separately owned copy.",
+      related: "Itemzflow",
+      path: "M2 4h20v13H2ZM12 17v4M7 21h10M6 13l4-5 4 5 3-3 2 3",
+      parent: "sm64-port/sm64-port",
+    },
+    "stickjit-": {
+      title: "Stickjit-",
+      type: "iOS · Empty repository",
+      tags: "StikJIT,No files",
+      color: "a6b8c5",
+      summary: "An empty repository in the group of similarly named StikJIT projects.",
+      heading: "Repository status",
+      body: "GitHub currently lists no commits or files here. There is no published implementation or version to review.",
+      heading2: "Looking for the catalog?",
+      body2:
+        "The separate Stikjit_Sidestore_Repo contains two JSON catalogs with version information for StikJIT.",
+      related: "Stikjit_Sidestore_Repo",
+      path: "M2 6h8l2 3h10v11H2ZM7 14h10",
+    },
+    "stickjit-repo-sidestore-unofficial-": {
+      title: "StikJIT unofficial source",
+      type: "iOS · SideStore catalog",
+      tags: "JSON,SideStore,StikJIT 1.3",
+      color: "a68afa",
+      summary: "A single-file unofficial SideStore listing for StikJIT 1.3.",
+      heading: "One app entry",
+      body: "The source identifies StikJIT by the bundle ID com.stik.sj. The app entry and the featured listing both point to that identifier.",
+      heading2: "Related versions",
+      body2:
+        "The separate Stikjit_Sidestore_Repo keeps a second catalog with a 1.3.2 entry alongside 1.3.",
+      related: "Stikjit_Sidestore_Repo",
+      path: "M13 2 4 14h7l-1 8 10-13h-8Z",
+      source: "Stickjit unofficial source .json",
+    },
+    stikjit_sidestore_repo: {
+      title: "StikJIT SideStore Repo",
+      type: "iOS · App catalog",
+      tags: "JSON,SideStore,StikJIT",
+      color: "998dff",
+      summary: "Two unofficial StikJIT source files with different version histories.",
+      heading: "Sikjit_Repo.json",
+      body: "The shorter catalog lists StikJIT 1.3 and includes a marketplace identifier in the app entry.",
+      heading2: "Stickjit.json",
+      body2:
+        "The second file lists versions 1.3.2 and 1.3. Both catalogs use the same bundle identifier, com.stik.sj.",
+      related: "Stickjit-repo-sidestore-unofficial-",
+      path: "M3 5h18v5H3ZM3 14h18v5H3ZM7 7h1m-1 9h1",
+      source: "Stickjit.json",
+    },
+    uhh: {
+      title: "iDevice Toolkit source",
+      type: "iOS · Catalog draft",
+      tags: "JSON,iDevice Toolkit,Version 2.0.1",
+      color: "f8ae73",
+      summary: "An app catalog draft in the repository named uhh, featuring iDevice Toolkit.",
+      heading: "Featured app",
+      body: "The manifest identifies iDevice Toolkit as the featured entry and includes version 2.0.1 in its app list.",
+      heading2: "Draft metadata",
+      body2:
+        "A sample app entry remains in the same file. The catalog is useful for reviewing the source format, but its metadata is unfinished.",
+      related: "shehehehhd",
+      path: "M3 7h18v14H3ZM8 7V3h8v4M3 13h18m-11-2h4v4h-4Z",
+      source: "iDevice toolkit.json",
+    },
+    worse_query: {
+      title: "worse_query",
+      type: "iOS · Security research",
+      tags: "iOS 26,iOS 27,Xcode",
+      color: "ff7591",
+      summary: "A fork of forcequitOS’s iOS sandbox research project.",
+      heading: "Research scope",
+      body: "The upstream project describes an iOS sandbox issue across releases of iOS 26 and 27. Its version notes reflect the original author’s report.",
+      heading2: "Project contents",
+      body2:
+        "The fork contains the Xcode project, application sources, license and upstream documentation. The related Sandbox Lab takes a read-only approach to firmware research.",
+      related: "ios-sandbox-lab",
+      path: "M12 2 4 5v7q0 6 8 10 8-4 8-10V5ZM9 9a3 3 0 1 1 4 3l-1 1m0 3v.2",
+      parent: "forcequitOS/worse_query",
+    },
+  }),
+);
+const entry = (r) => catalog.get(clean(r.name));
 function category(r) {
+  const note = entry(r);
+  if (note) return note.type.startsWith("Minecraft") ? 2 : note.type.startsWith("iOS") ? 1 : 3;
   const terms = [r.name, r.description, ...(r.topics || [])].join(" ");
   if (/minecraft|mcbe|bedrock/i.test(terms)) return 2;
   if (
@@ -1218,25 +1611,40 @@ function relative(date) {
 function meta(r) {
   return `<div class="meta">${language(r.language)}<span>${icon("star")}${r.stargazers_count} ${r.stargazers_count === 1 ? "star" : "stars"}</span><time datetime="${escapeHTML(r.updated_at)}" title="Updated ${escapeHTML(new Date(r.updated_at).toLocaleString())}">${relative(r.updated_at)}</time></div>`;
 }
-function resources(r) {
+function resources(r, card = false) {
   const url = profile + "/" + encodeURIComponent(r.name);
   const link = (url, text) => `<a href="${escapeHTML(url)}">${text} ${icon("out")}</a>`;
   let site = "";
   try {
-    const u = new URL(r.homepage);
-    if (u.protocol === "https:" || u.protocol === "http:") site = link(u.href, "Website");
+    const u = new URL(r.name === "Paperword" ? "https://nnnnnnn274.github.io/Paperword/" : r.homepage);
+    if (u.protocol === "https:" || u.protocol === "http:")
+      site = link(
+        u.href,
+        r.name === "Paperword"
+          ? "Open Paperword"
+          : u.hostname === "support.apple.com"
+            ? "Apple advisory"
+            : u.hostname === "discord.gg"
+              ? "Community"
+              : "Website",
+      );
   } catch {}
-  return `<div class="resources">${link(url, "Repository")}${link(url + "/releases", "Releases")}${site}</div>`;
+  return `<div class="resources">${card ? '<a href="' + projectURL(r.name) + '">View project ' + icon("down", "right") + "</a>" : ""}${link(url, "GitHub")}${r.name === "Stickjit-" ? "" : link(url + "/releases", "Releases")}${card ? "" : site}</div>`;
 }
 function describe(r) {
   return escapeHTML(
-    highlight(r)?.description ||
+    entry(r)?.summary ||
+      highlight(r)?.description ||
       r.description ||
       `${r.fork ? "Forked" : "Public"} ${r.language || "GitHub"} repository by Nnnnnnn274.`,
   );
 }
+function projectTerms(r) {
+  const n = entry(r);
+  return n ? [n.title, n.summary, n.tags, n.type, n.parent].join(" ") : "";
+}
 function repoCard(r) {
-  return `<article class="repo"><div class="card-top">${icon("book")}<h3><button data-name="${escapeHTML(r.name)}" aria-haspopup="dialog">${escapeHTML(r.name)}</button></h3>${r.fork ? '<span class="fork">' + icon("fork") + "Fork</span>" : ""}</div><p>${describe(r)}</p>${meta(r)}${resources(r)}</article>`;
+  return `<article class="repo"><div class="card-top">${projectMark(r)}<h3><a href="${projectURL(r.name)}">${escapeHTML(entry(r)?.title || r.name)}</a></h3>${r.fork ? '<span class="fork">' + icon("fork") + "Fork</span>" : ""}</div><p>${describe(r)}</p>${meta(r)}${resources(r, true)}</article>`;
 }
 const reveal =
   "IntersectionObserver" in window
@@ -1263,7 +1671,7 @@ const reveal =
 $("#showcase").innerHTML = featured
   .map(
     (f, i) =>
-      `<article class="project" style="--wash:${f.color}18;--glow:${f.color}33">${artwork(i)}<h3><button data-name="${f.name}" aria-haspopup="dialog">${f.title}</button></h3><a class="out" href="${profile}/${f.name}" aria-label="View ${f.title} on GitHub">${icon("out")}</a><p>${f.description}</p><div class="tags">${language(f.language)}<span>${f.tag}</span></div></article>`,
+      `<article class="project" style="--wash:${f.color}18;--glow:${f.color}33">${artwork(i)}<h3><a href="${projectURL(f.name)}">${f.title}</a></h3><a class="out" href="${profile}/${f.name}" aria-label="View ${f.title} on GitHub">${icon("out")}</a><p>${f.description}</p><div class="tags">${language(f.language)}<span>${f.tag}</span></div></article>`,
   )
   .join("");
 document.querySelectorAll("article").forEach((card) => reveal?.observe(card));
@@ -1307,6 +1715,7 @@ function render(append = false) {
           r.description,
           highlight(r)?.title,
           highlight(r)?.description,
+          projectTerms(r),
           r.language,
           ...(r.topics || []),
         ].join(" "),
@@ -1333,7 +1742,7 @@ function render(append = false) {
       '<div class="empty">No repositories found. <button id="reset">Clear filters</button></div>';
   else for (const card of Array.from(results.children).slice(start)) reveal?.observe(card);
   $("#more").hidden = limit >= matches.length;
-  if (append) results.children[start]?.querySelector("button").focus({ preventScroll: true });
+  if (append) results.children[start]?.querySelector("a").focus({ preventScroll: true });
 }
 function changeFilter(i, clear = false) {
   filter = i;
@@ -1404,6 +1813,11 @@ async function refresh() {
     repos = [...list.values()];
     stats(info?.public_repos === repos.length ? info.public_repos : repos.length, false);
     render();
+    if (!detail.hidden) {
+      const current = repos.find((r) => projectURL(r.name) === location.hash);
+      if (current && $("#project-stats")) $("#project-stats").innerHTML = meta(current);
+      else if (current) route();
+    }
     if (palette.open) commands();
   } catch {
     stats(repos.length, true);
@@ -1412,40 +1826,149 @@ async function refresh() {
     refreshing = false;
   }
 }
-// Project details and keyboard commands.
+// A fragment URL works on GitHub Pages without a rewrite rule.
 const detail = $("#detail"),
   palette = $("#palette"),
   command = $("#command"),
   options = $("#options");
+const homeTitle = document.title;
+function projectURL(name) {
+  return "#project/" + encodeURIComponent(name);
+}
+function projectMark(r) {
+  const note = entry(r);
+  return note
+    ? `<svg class="project-mark" aria-hidden="true" viewBox="0 0 24 24" style="color:#${note.color}"><path d="${note.path}"/></svg>`
+    : icon("book");
+}
+function findRepo(name) {
+  return (
+    repos.find((r) => clean(r.name) === clean(name)) ||
+    snapshot.find((r) => clean(r.name) === clean(name))
+  );
+}
 function inspect(name) {
-  const r = repos.find((r) => clean(r.name) === clean(name)) || snapshot.find((r) => r.name === name);
-  if (!r) return;
-  $("#info").innerHTML =
-    `<h2 id="project-title">${escapeHTML(r.name)}</h2><p>${describe(r)}</p>${meta(r)}${resources(r)}`;
-  detail.showModal();
+  location.hash = projectURL(name);
 }
-document.addEventListener("click", (e) => {
-  const button = e.target.closest("[data-name]");
-  if (button) inspect(button.dataset.name);
+function showProject(r) {
+  const note = entry(r),
+    name = escapeHTML(r.name),
+    title = escapeHTML(note?.title || r.name);
+  const color = "#" + (note?.color || "34d399");
+  const index = featured.indexOf(highlight(r));
+  const image =
+    index >= 0
+      ? artwork(index).replace(/(glass|rim|blur|face)([01])/g, "detail-$1$2")
+      : `<div class="orb" aria-hidden="true"><div>${projectMark(r)}</div></div>`;
+  const related = note && findRepo(note.related);
+  const repoURL = profile + "/" + encodeURIComponent(r.name);
+  const source = note?.source
+    ? repoURL +
+      "/blob/" +
+      (r.name === "minecraft-ios-mod" ? "master" : "main") +
+      "/" +
+      encodeURIComponent(note.source)
+    : repoURL + "#readme";
+  const tags = (note?.tags.split(",") || r.topics || [])
+    .map((t) => `<span>${escapeHTML(t)}</span>`)
+    .join("");
+  const parent = note?.parent;
+  const link = (url, label) => `<a href="${escapeHTML(url)}">${escapeHTML(label)} ${icon("out")}</a>`;
+  document.title = (note?.title || r.name) + " — Infern0Ware";
+  detail.style.setProperty("--accent", color);
+  detail.style.setProperty("--glow", color + "38");
+  detail.innerHTML = `
+<div class="trail"><a href="#repositories">${icon("down", "back")} Repositories</a><button id="share">Copy project link ${icon("layers")}</button></div>
+<div class="cover">
+<div class="cover-text">
+<div class="eyebrow">${escapeHTML(note?.type || categories[category(r)])}${r.fork ? '<span class="fork">' + icon("fork") + "Fork</span>" : ""}</div>
+<h1 tabindex="-1" id="project-title">${title}</h1>
+<p>${describe(r)}</p>
+<div class="tags">${tags}</div></div>
+<div class="cover-art">${image}</div></div>
+<div class="project-bar"><div id="project-stats">${meta(r)}</div>${resources(r)}</div>
+<div class="project-grid">
+<div class="story">${note ? `<h2>${note.heading}</h2><p>${note.body}</p><h2>${note.heading2}</h2><p>${note.body2}</p>` : `<h2>Project overview</h2><p>Visit the GitHub repository for the latest documentation, changes and release notes.</p>`}</div>
+<aside><h2>Project links</h2>
+${link(repoURL, "Nnnnnnn274/" + r.name)}
+${note && r.name !== "Stickjit-" && r.name !== "nnnnnnn274.github.io" ? link(source, note.source || "Read the README") : ""}
+${parent ? link("https://github.com/" + parent, "Upstream · " + parent) : ""}
+${related ? `<a class="related" href="${projectURL(related.name)}">${projectMark(related)}<span><small>Related project</small>${escapeHTML(entry(related)?.title || related.name)}</span>${icon("down", "right")}</a>` : ""}
+</aside></div>`;
+  $("#share").onclick = () => copy(location.href, "Project link copied");
+}
+function route() {
+  let name = "";
+  if (location.hash.startsWith("#project/")) {
+    try {
+      name = decodeURIComponent(location.hash.slice(9));
+    } catch {}
+  }
+  const r = name && findRepo(name);
+  const wasOpen = !detail.hidden;
+  for (const section of document.querySelectorAll("main > section")) section.hidden = !!name;
+  detail.hidden = !name;
+  if (name) {
+    if (r) showProject(r);
+    else
+      detail.innerHTML =
+        '<div class="empty"><h2>Project unavailable</h2><p>This project may have moved or been renamed.</p><a href="#repositories">Browse repositories</a></div>';
+    window.scrollTo({ top: 0, behavior: "instant" });
+    $("#project-title")?.focus({ preventScroll: true });
+  } else if (wasOpen) {
+    document.title = homeTitle;
+    detail.replaceChildren();
+    const target = document.getElementById(location.hash.slice(1)) || document.body;
+    const origin = history.state?.projectOrigin;
+    if (origin) {
+      window.scrollTo({ top: history.state.y, behavior: "instant" });
+      const link = Array.from(document.querySelectorAll("main > section h3 a")).find(
+        (a) =>
+          a.hash === origin &&
+          a.getBoundingClientRect().top >= 0 &&
+          a.getBoundingClientRect().top < innerHeight,
+      );
+      link?.focus({ preventScroll: true });
+      history.replaceState(null, "");
+    } else {
+      target.scrollIntoView({ behavior: "instant" });
+      if (target !== document.body) {
+        target.tabIndex = -1;
+        target.focus({ preventScroll: true });
+      }
+    }
+  }
+  activeSection();
+}
+// Keep the scroll position and keyboard focus when returning from a project.
+document.addEventListener("click", (event) => {
+  const link = event.target.closest('main > section a[href^="#project/"]');
+  if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  history.replaceState({ projectOrigin: link.hash, y: scrollY }, "");
 });
-for (const modal of [palette, detail]) {
-  modal.querySelector(".close").onclick = () => modal.close();
-  modal.addEventListener("click", (e) => {
-    if (e.target !== modal) return;
-    const r = modal.getBoundingClientRect();
-    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
-      modal.close();
-  });
-}
+$('footer a[href="#top"]').onclick = (event) => {
+  if (detail.hidden) return;
+  event.preventDefault();
+  window.scrollTo({ top: 0 });
+  $("#project-title")?.focus({ preventScroll: true });
+};
+window.addEventListener("hashchange", route);
+palette.querySelector(".close").onclick = () => palette.close();
+palette.addEventListener("click", (e) => {
+  if (e.target !== palette) return;
+  const r = palette.getBoundingClientRect();
+  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
+    palette.close();
+});
 let toastTimer;
-async function copy() {
+async function copy(value = profile, message = "GitHub profile link copied") {
   try {
-    await navigator.clipboard.writeText(profile);
-    $("#toast").textContent = "GitHub profile link copied";
+    await navigator.clipboard.writeText(value);
+    $("#toast").textContent = message;
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => ($("#toast").textContent = ""), 2500);
   } catch {
-    window.prompt("Copy GitHub profile link", profile);
+    window.prompt("Copy link", value);
   }
 }
 function jump(id) {
@@ -1475,7 +1998,12 @@ function commands() {
     ...repos
       .slice()
       .sort((a, b) => b.stargazers_count - a.stargazers_count)
-      .map((r) => ["book", "Inspect " + r.name, () => inspect(r.name), highlight(r)?.title || ""]),
+      .map((r) => [
+        "book",
+        "Open " + (entry(r)?.title || r.name),
+        () => inspect(r.name),
+        projectTerms(r) + " " + r.name,
+      ]),
   ].filter((item) => clean(item[1] + " " + (item[3] || "")).includes(term));
   options.innerHTML =
     choices
@@ -1522,7 +2050,7 @@ command.onkeydown = (e) => {
 };
 function toggle() {
   if (palette.open) return palette.close();
-  detail.close();
+
   command.value = "";
   palette.showModal();
   commands();
@@ -1538,9 +2066,11 @@ document.addEventListener("keydown", (e) => {
 const links = Array.from(document.querySelectorAll(".links a"));
 function activeSection() {
   const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 3;
-  const current = bottom
-    ? links.at(-1)
-    : links.filter((a) => $(a.hash).getBoundingClientRect().top <= 155).at(-1);
+  const current = !detail.hidden
+    ? links[1]
+    : bottom
+      ? links.at(-1)
+      : links.filter((a) => $(a.hash).getBoundingClientRect().top <= 155).at(-1);
   for (const link of links) {
     link.classList.toggle("active", link === current);
     if (link === current) link.setAttribute("aria-current", "location");
@@ -1554,5 +2084,5 @@ setInterval(() => {
 }, 60000);
 stats(snapshot.length, true);
 render();
-activeSection();
+route();
 refresh();
