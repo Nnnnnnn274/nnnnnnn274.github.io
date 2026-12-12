@@ -1,0 +1,1558 @@
+"use strict";
+const $ = (selector) => document.querySelector(selector);
+const icon = (name, cls = "") => `<svg aria-hidden="true" class="${cls}"><use href="#${name}"/></svg>`;
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const pointer = matchMedia("(hover: hover) and (pointer: fine)");
+const mobile = matchMedia("(max-width:700px)");
+const profile = "https://github.com/Nnnnnnn274";
+const api = "https://api.github.com/users/Nnnnnnn274";
+const featured = [
+  {
+    name: "Infern0",
+    title: "Infern0",
+    description: "An iOS tweak runner and system toolbox built on the Cyanide project.",
+    language: "Objective-C",
+    tag: "iOS",
+    color: "#ff365c",
+  },
+  {
+    name: "P1ck4x3",
+    title: "P1ck4x3",
+    description: "An iPhone personalization utility for customizing compatible iOS versions.",
+    language: "Swift",
+    tag: "iOS",
+    color: "#19e9ae",
+  },
+  {
+    name: "Bluestone-MCBE-Add-on",
+    title: "Minecraft Add-ons",
+    description: "Custom blocks and scripting experiments for Minecraft Bedrock Edition.",
+    language: "JavaScript",
+    tag: "Bedrock",
+    color: "#83e84a",
+  },
+];
+const categories = ["All", "iOS / Swift / Obj-C", "Minecraft", "Tools & Experiments"];
+// GitHub Linguist colors via github.com/ozh/github-colors.
+const languageColors = {
+  "1C Enterprise": "#814CCC",
+  "2-Dimensional Array": "#38761D",
+  "4D": "#004289",
+  ABAP: "#E8274B",
+  "ABAP CDS": "#555e25",
+  ActionScript: "#882B0F",
+  Ada: "#02f88c",
+  "Adblock Filter List": "#800000",
+  "Adobe Font Metrics": "#fa0f00",
+  Agda: "#315665",
+  "AGS Script": "#B9D9FF",
+  AIDL: "#34EB6B",
+  Aiken: "#640ff8",
+  AL: "#3AA2B5",
+  Aleo: "#154BF9",
+  ALGOL: "#D1E0DB",
+  Alloy: "#64C800",
+  "Alpine Abuild": "#0D597F",
+  "Altium Designer": "#A89663",
+  AMPL: "#E6EFBB",
+  AngelScript: "#C7D7DC",
+  "Answer Set Programming": "#A9CC29",
+  "Ant Build System": "#A9157E",
+  Antlers: "#ff269e",
+  ANTLR: "#9DC3FF",
+  ApacheConf: "#d12127",
+  Apex: "#1797c0",
+  "API Blueprint": "#2ACCA8",
+  APL: "#5A8164",
+  "Apollo Guidance Computer": "#0B3D91",
+  AppleScript: "#101F1F",
+  Arc: "#aa2afe",
+  ArkTS: "#0080ff",
+  "ARM Assembly": "#eeeebb",
+  "Artistic Style Configuration": "#8ea8ff",
+  AsciiDoc: "#73a0c5",
+  "ASP.NET": "#9400ff",
+  AspectJ: "#a957b0",
+  Assembly: "#6E4C13",
+  Astro: "#ff5a03",
+  Asymptote: "#ff0000",
+  ATS: "#1ac620",
+  Augeas: "#9CC134",
+  AutoHotkey: "#6594b9",
+  AutoIt: "#1C3552",
+  AviSynth: "#6C5D95",
+  "Avro IDL": "#0040FF",
+  Awk: "#c30e9b",
+  B: "#da7666",
+  "B (Formal Method)": "#8aa8c5",
+  B4X: "#00e4ff",
+  Ballerina: "#FF5000",
+  BAML: "#a855f7",
+  BASIC: "#ff0000",
+  Batchfile: "#C1F12E",
+  "BBC BASIC": "#004499",
+  BBCode: "#CAFF42",
+  Beef: "#a52f4e",
+  Bend: "#8b83b5",
+  Berry: "#15A13C",
+  BibTeX: "#778899",
+  Bicep: "#519aba",
+  Bikeshed: "#5562ac",
+  BIRD2: "#b6d7e4",
+  Bison: "#6A463F",
+  BitBake: "#00bce4",
+  Blade: "#f7523f",
+  BlitzBasic: "#00FFAE",
+  BlitzMax: "#cd6400",
+  Blueprint: "#3584E4",
+  Bluespec: "#12223c",
+  "Bluespec BH": "#12223c",
+  Boo: "#d4bec1",
+  Boogie: "#c80fa0",
+  BQN: "#2b7067",
+  Brainfuck: "#2F2530",
+  BrighterScript: "#66AABB",
+  Brightscript: "#662D91",
+  Browserslist: "#ffd539",
+  Bru: "#F4AA41",
+  BuildStream: "#006bff",
+  C: "#555555",
+  "C#": "#7355dd",
+  "C++": "#f34b7d",
+  C3: "#2563eb",
+  "Cabal Config": "#483465",
+  Caddyfile: "#22b638",
+  Cadence: "#00ef8b",
+  Cairo: "#ff4a48",
+  "Cairo Zero": "#ff4a48",
+  CameLIGO: "#3be133",
+  Cangjie: "#00868B",
+  "CAP CDS": "#0092d1",
+  "Cap'n Proto": "#c42727",
+  Carbon: "#222222",
+  Cedar: "#51732F",
+  Ceylon: "#dfa535",
+  Chapel: "#8dc63f",
+  ChucK: "#3f8000",
+  Circom: "#707575",
+  Cirru: "#ccccff",
+  Clarion: "#db901e",
+  Clarity: "#5546ff",
+  "Classic ASP": "#6a40fd",
+  Clean: "#3F85AF",
+  Click: "#E4E6F3",
+  CLIPS: "#00A300",
+  CLLE: "#00C0C0",
+  Clojure: "#db5855",
+  "Closure Templates": "#0d948f",
+  "Cloud Firestore Security Rules": "#FFA000",
+  Clue: "#0009b5",
+  CMake: "#DA3434",
+  CodeQL: "#140f46",
+  CoffeeScript: "#244776",
+  ColdFusion: "#ed2cd6",
+  "ColdFusion CFC": "#ed2cd6",
+  COLLADA: "#F1A42B",
+  "Common Lisp": "#3fb68b",
+  "Common Workflow Language": "#B5314C",
+  Compact: "#3d6bfc",
+  "Component Pascal": "#B0CE4E",
+  Cooklang: "#E15A29",
+  CQL: "#006091",
+  crontab: "#ead7ac",
+  Crystal: "#000100",
+  CSON: "#244776",
+  Csound: "#1a1a1a",
+  "Csound Document": "#1a1a1a",
+  "Csound Score": "#1a1a1a",
+  CSS: "#663399",
+  CSV: "#237346",
+  Cuda: "#3A4E3A",
+  CUE: "#5886E1",
+  Curry: "#531242",
+  CWeb: "#00007a",
+  Cylc: "#00b3fd",
+  Cypher: "#34c0eb",
+  Cython: "#fedf5b",
+  D: "#ba595e",
+  D2: "#526ee8",
+  Dafny: "#FFEC25",
+  "Darcs Patch": "#8eff23",
+  Dart: "#00B4AB",
+  Daslang: "#d3d3d3",
+  DataFlex: "#ff5f1f",
+  DataWeave: "#003a52",
+  DAX: "#F7E17C",
+  "Debian Package Control File": "#D70751",
+  DenizenScript: "#FBEE96",
+  "Device Modeling Language": "#0068B5",
+  Dhall: "#dfafff",
+  "DirectX 3D File": "#aace60",
+  DM: "#447265",
+  Dockerfile: "#384d54",
+  Dogescript: "#cca760",
+  Dotenv: "#e5d559",
+  Dune: "#89421e",
+  Dylan: "#6c616e",
+  E: "#ccce35",
+  Earthly: "#2af0ff",
+  Easybuild: "#069406",
+  EasyCrypt: "#2a5db0",
+  eC: "#913960",
+  "Ecere Projects": "#913960",
+  ECL: "#8a1267",
+  ECLiPSe: "#001d9d",
+  Ecmarkup: "#eb8131",
+  Edge: "#0dffe0",
+  EdgeQL: "#31A7FF",
+  EditorConfig: "#fff1f2",
+  Eiffel: "#4d6977",
+  EJS: "#a91e50",
+  Elixir: "#8847B9",
+  Elm: "#60B5CC",
+  Elvish: "#55BB55",
+  "Elvish Transcript": "#55BB55",
+  "Emacs Lisp": "#c065db",
+  EmberScript: "#FFF4F3",
+  "env-spec": "#f59956",
+  EQ: "#a78649",
+  Erlang: "#B83998",
+  Euphoria: "#FF790B",
+  "F#": "#b845fc",
+  "F*": "#572e30",
+  Factor: "#636746",
+  Fancy: "#7b9db4",
+  Fantom: "#14253c",
+  Faust: "#c37240",
+  Fennel: "#fff3d7",
+  "FIGlet Font": "#FFDDBB",
+  "Filebench WML": "#F6B900",
+  FIRRTL: "#2f632f",
+  fish: "#4aae47",
+  FlatBuffers: "#ed284a",
+  Flix: "#d44a45",
+  Fluent: "#ffcc33",
+  FLUX: "#88ccff",
+  Forth: "#341708",
+  Fortran: "#4d41b1",
+  "Fortran Free Form": "#4d41b1",
+  FPP: "#d37327",
+  FreeBASIC: "#141AC9",
+  FreeMarker: "#0050b2",
+  Frege: "#00cafe",
+  Futhark: "#5f021f",
+  "G-code": "#D08CF2",
+  "Game Maker Language": "#71b417",
+  GAML: "#FFC766",
+  GAMS: "#f49a22",
+  GAP: "#0000cc",
+  "GCC Machine Description": "#FFCFAB",
+  GDScript: "#355570",
+  GDShader: "#478CBF",
+  GEDCOM: "#003058",
+  "Gemfile.lock": "#701516",
+  Gemini: "#ff6900",
+  "Genero 4gl": "#63408e",
+  "Genero per": "#d8df39",
+  Genie: "#fb855d",
+  Genshi: "#951531",
+  "Gentoo Ebuild": "#9400ff",
+  "Gentoo Eclass": "#9400ff",
+  "Gerber Image": "#d20b00",
+  Gherkin: "#5B2063",
+  "Git Attributes": "#F44D27",
+  "Git Commit": "#F44D27",
+  "Git Config": "#F44D27",
+  "Git Revision List": "#F44D27",
+  Gleam: "#ffaff3",
+  "Glimmer JS": "#F5835F",
+  "Glimmer TS": "#3178c6",
+  GLSL: "#5686a5",
+  Glyph: "#c1ac7f",
+  Gno: "#226c57",
+  Gnuplot: "#f0a9f0",
+  Go: "#00ADD8",
+  "Go Checksums": "#00ADD8",
+  "Go Module": "#00ADD8",
+  "Go Template": "#00ADD8",
+  "Go Workspace": "#00ADD8",
+  "Godot Resource": "#355570",
+  Golo: "#88562A",
+  Goose: "#40E0D0",
+  Gosu: "#82937f",
+  Grace: "#615f8b",
+  Gradle: "#02303a",
+  "Gradle Kotlin DSL": "#02303a",
+  "Grammatical Framework": "#ff0000",
+  GraphQL: "#e10098",
+  "Graphviz (DOT)": "#2596be",
+  Groovy: "#4298b8",
+  "Groovy Server Pages": "#4298b8",
+  GSC: "#FF6800",
+  GtkRC: "#7fe719",
+  Hack: "#878787",
+  Haml: "#ece2a9",
+  Handlebars: "#f7931e",
+  HAProxy: "#106da9",
+  Harbour: "#0e60e3",
+  Hare: "#9d7424",
+  Haskell: "#5e5086",
+  Haxe: "#df7900",
+  HCL: "#844FBA",
+  HIP: "#4F3A4F",
+  HiveQL: "#dce200",
+  HLASM: "#2ba84a",
+  HLSL: "#aace60",
+  HOCON: "#9ff8ee",
+  HolyC: "#ffefaf",
+  hoon: "#00b171",
+  "Hosts File": "#308888",
+  HTML: "#e34c26",
+  "HTML+ECR": "#2e1052",
+  "HTML+EEX": "#6e4a7e",
+  "HTML+ERB": "#701516",
+  "HTML+PHP": "#4f5d95",
+  "HTML+Razor": "#512be4",
+  HTTP: "#005C9C",
+  Hurl: "#FF0288",
+  HXML: "#f68712",
+  Hy: "#7790B2",
+  iCalendar: "#ec564c",
+  IDL: "#a3522f",
+  Idris: "#b30000",
+  "Ignore List": "#000000",
+  "IGOR Pro": "#0000cc",
+  "IL Assembly": "#512BD4",
+  "ImageJ Macro": "#99AAFF",
+  Imba: "#16cec6",
+  "ImHex Pattern Language": "#3a6be0",
+  "Indent Profile": "#54463a",
+  INI: "#d1dbe0",
+  "Inno Setup": "#264b99",
+  Io: "#a9188d",
+  Ioke: "#078193",
+  Isabelle: "#FEFE00",
+  "Isabelle ROOT": "#FEFE00",
+  ISPC: "#2D68B1",
+  J: "#9EEDFF",
+  Jac: "#FC792D",
+  Jai: "#ab8b4b",
+  Janet: "#0886a5",
+  "JAR Manifest": "#b07219",
+  Jasmin: "#d03600",
+  JASS: "#FF0303",
+  Java: "#b07219",
+  "Java Properties": "#2A6277",
+  "Java Server Pages": "#2A6277",
+  "Java Template Engine": "#2A6277",
+  JavaScript: "#f1e05a",
+  "JavaScript+ERB": "#f1e05a",
+  JCL: "#d90e09",
+  "Jest Snapshot": "#15c213",
+  "JetBrains MPS": "#21D789",
+  JFlex: "#DBCA00",
+  Jinja: "#a52a22",
+  Jison: "#56b3cb",
+  "Jison Lex": "#56b3cb",
+  Jolie: "#843179",
+  jq: "#c7254e",
+  JSON: "#292929",
+  "JSON with Comments": "#292929",
+  JSON5: "#267CB9",
+  JSONiq: "#40d47e",
+  JSONLD: "#0c479c",
+  Jsonnet: "#0064bd",
+  Julia: "#a270ba",
+  "Julia REPL": "#a270ba",
+  "Jupyter Notebook": "#DA5B0B",
+  Just: "#384d54",
+  "Kaitai Struct": "#773b37",
+  KakouneScript: "#6f8042",
+  KCL: "#7ABABF",
+  KDL: "#ffb3b3",
+  KerboScript: "#41adf0",
+  KerML: "#5C6BC0",
+  KFramework: "#4195c5",
+  "KiCad Layout": "#2f4aab",
+  "KiCad Legacy Layout": "#2f4aab",
+  "KiCad Schematic": "#2f4aab",
+  Koka: "#215166",
+  "KoLmafia ASH": "#B9D9B9",
+  Kotlin: "#A97BFF",
+  KRL: "#28430A",
+  kvlang: "#1da6e0",
+  LabVIEW: "#fede06",
+  Lambdapi: "#8027a3",
+  Langium: "#2c8c87",
+  Lark: "#2980B9",
+  Lasso: "#999999",
+  Latte: "#f2a542",
+  Lean: "#3d6ac9",
+  Leo: "#C4FFC2",
+  Less: "#1d365d",
+  Lex: "#DBCA00",
+  LFE: "#4C3023",
+  LigoLANG: "#0e74ff",
+  LilyPond: "#9ccc7c",
+  Liquid: "#67b8de",
+  Liquidsoap: "#990066",
+  "Literate Agda": "#315665",
+  "Literate CoffeeScript": "#244776",
+  "Literate Haskell": "#5e5086",
+  "LiveCode Script": "#0c5ba5",
+  LiveScript: "#499886",
+  LLVM: "#185619",
+  "LLVM TableGen": "#6E8B3D",
+  Lobster: "#f95428",
+  Logtalk: "#295b9a",
+  LOLCODE: "#cc9900",
+  LookML: "#652B81",
+  lsFusion: "#2DC1F7",
+  LSL: "#3d9970",
+  Lua: "#000080",
+  Luau: "#00A2FF",
+  M3U: "#179C7D",
+  Macaulay2: "#d8ffff",
+  Makefile: "#427819",
+  Mako: "#7e858d",
+  Maple: "#00476d",
+  Markdown: "#083fa1",
+  Marko: "#42bff2",
+  Mask: "#f97732",
+  "Mathematical Programming System": "#0530ad",
+  MATLAB: "#e16737",
+  Max: "#c4a79c",
+  MAXScript: "#00a6a6",
+  mcfunction: "#E22837",
+  mdsvex: "#5f9ea0",
+  MDX: "#fcb32c",
+  Mercury: "#ff2b2b",
+  Mermaid: "#ff3670",
+  Meson: "#007800",
+  METAFONT: "#8a4a2b",
+  Metal: "#8f14e9",
+  MetaPost: "#2b6cb0",
+  MeTTa: "#6a5acd",
+  MiniScript: "#4B4A56",
+  MiniYAML: "#ff1111",
+  MiniZinc: "#06a9e6",
+  Mint: "#02b046",
+  Mirah: "#c7a938",
+  "mIRC Script": "#3d57c3",
+  MLIR: "#5EC8DB",
+  Modelica: "#de1d31",
+  "Modula-2": "#10253f",
+  "Modula-3": "#223388",
+  Mojo: "#ff4c1f",
+  "Monkey C": "#8D6747",
+  MoonBit: "#b92381",
+  MoonScript: "#ff4585",
+  Motoko: "#fbb03b",
+  "Motorola 68K Assembly": "#005daa",
+  Move: "#4a137a",
+  MQL4: "#62A8D6",
+  MQL5: "#4A76B8",
+  MTML: "#b7e1f4",
+  mupad: "#244963",
+  Mustache: "#724b3b",
+  nanorc: "#2d004d",
+  Nasal: "#1d2c4e",
+  NCL: "#28431f",
+  Nearley: "#990000",
+  Nemerle: "#3d3c6e",
+  nesC: "#94B0C7",
+  NetLinx: "#0aa0ff",
+  "NetLinx+ERB": "#747faa",
+  NetLogo: "#ff6375",
+  NewLisp: "#87AED7",
+  Nextflow: "#0DC09D",
+  Nginx: "#009639",
+  Nickel: "#E0C3FC",
+  Nim: "#ffc200",
+  Nit: "#009917",
+  Nix: "#7e7eff",
+  NMODL: "#00356B",
+  Noir: "#2f1f49",
+  "NPM Config": "#cb3837",
+  Nu: "#c9df40",
+  NumPy: "#9C8AF9",
+  Nunjucks: "#3d8137",
+  Nushell: "#4E9906",
+  NWScript: "#111522",
+  "OASv2-json": "#85ea2d",
+  "OASv2-yaml": "#85ea2d",
+  "OASv3-json": "#85ea2d",
+  "OASv3-yaml": "#85ea2d",
+  "Objective-C": "#438eff",
+  "Objective-C++": "#6866fb",
+  "Objective-J": "#ff0c5a",
+  ObjectScript: "#424893",
+  OCaml: "#ef7a08",
+  Odin: "#60AFFE",
+  Omgrofl: "#cabbff",
+  "OMNeT++ MSG": "#a0e0a0",
+  "OMNeT++ NED": "#08607c",
+  ooc: "#b0b77e",
+  Opal: "#f7ede0",
+  "Open Policy Agent": "#7d9199",
+  "OpenAPI Specification v2": "#85ea2d",
+  "OpenAPI Specification v3": "#85ea2d",
+  OpenCL: "#ed2e2d",
+  "OpenEdge ABL": "#5ce600",
+  OpenQASM: "#AA70FF",
+  OpenSCAD: "#e5cd45",
+  "Option List": "#476732",
+  Org: "#77aa99",
+  OverpassQL: "#cce2aa",
+  OverPy: "#78b355",
+  Oxygene: "#cdd0e3",
+  Oz: "#fab738",
+  P4: "#7055b5",
+  Pact: "#F7A8B8",
+  Pan: "#cc0000",
+  Papyrus: "#6600cc",
+  Parrot: "#f3ca0a",
+  Pascal: "#E3F171",
+  Pawn: "#dbb284",
+  PDDL: "#0d00ff",
+  "PEG.js": "#234d6b",
+  Pep8: "#C76F5B",
+  Perl: "#0298c3",
+  PHP: "#4F5D95",
+  PicoLisp: "#6067af",
+  PigLatin: "#fcd7de",
+  Pike: "#005390",
+  "Pip Requirements": "#FFD343",
+  "pkg-config": "#2b5e82",
+  Pkl: "#6b9543",
+  "PL/I": "#0f62fe",
+  PlantUML: "#fbbd16",
+  PLpgSQL: "#336790",
+  PLSQL: "#dad8d8",
+  PogoScript: "#d80074",
+  Polar: "#ae81ff",
+  Portugol: "#f8bd00",
+  PostCSS: "#dc3a0c",
+  PostScript: "#da291c",
+  "POV-Ray SDL": "#6bac65",
+  "Power Query": "#d38e0d",
+  PowerBuilder: "#8f0f8d",
+  PowerShell: "#012456",
+  Praat: "#c8506d",
+  Prisma: "#0c344b",
+  "Pro*C": "#bb8368",
+  Processing: "#0096D8",
+  Procfile: "#3B2F63",
+  Prolog: "#74283c",
+  Promela: "#de0000",
+  "Propeller Spin": "#7fa2a7",
+  Pug: "#a86454",
+  Puppet: "#302B6D",
+  PureBasic: "#5a6986",
+  PureScript: "#1D222D",
+  Pyret: "#ee1e10",
+  Python: "#3572A5",
+  "Python console": "#3572A5",
+  "Python traceback": "#3572A5",
+  q: "#0040cd",
+  "Q#": "#fed659",
+  QML: "#44a51c",
+  "Qt Script": "#00b841",
+  Quake: "#882233",
+  QuakeC: "#975777",
+  "Quartus Simulation IP": "#58C42E",
+  QuickBASIC: "#008080",
+  Quint: "#9d6ce5",
+  R: "#198CE7",
+  Racket: "#3c5caa",
+  Ragel: "#9d5200",
+  Raku: "#0000fb",
+  RAML: "#77d9fb",
+  Rascal: "#fffaa0",
+  RAScript: "#2C97FA",
+  RBS: "#701516",
+  RDoc: "#701516",
+  Reason: "#ff5847",
+  ReasonLIGO: "#ff5847",
+  Rebol: "#358a5b",
+  "Record Jar": "#0673ba",
+  Red: "#f50000",
+  Redscript: "#f44336",
+  "Regular Expression": "#009a00",
+  "Ren'Py": "#ff7f7f",
+  ReScript: "#ed5051",
+  reStructuredText: "#141414",
+  REXX: "#d90e09",
+  Rez: "#FFDAB3",
+  Rhai: "#FBA63B",
+  Ring: "#2D54CB",
+  Riot: "#A71E49",
+  RMarkdown: "#198ce7",
+  RobotFramework: "#00c0b5",
+  Roc: "#7c38f5",
+  "Rocq Prover": "#d0b68c",
+  Roff: "#ecdebe",
+  "Roff Manpage": "#ecdebe",
+  RON: "#a62c00",
+  "ROS Interface": "#22314e",
+  Rouge: "#cc0088",
+  "RouterOS Script": "#DE3941",
+  RPGLE: "#2BDE21",
+  Ruby: "#701516",
+  RUNOFF: "#665a4e",
+  Rust: "#dea584",
+  Sail: "#259dd5",
+  Salt: "#57bcad",
+  SAS: "#B34936",
+  Sass: "#a53b70",
+  Scala: "#c22d40",
+  Scaml: "#bd181a",
+  Scenic: "#fdc700",
+  Scheme: "#1e4aec",
+  Scilab: "#ca0f21",
+  SCSS: "#c6538c",
+  sed: "#64b970",
+  Self: "#0579aa",
+  ShaderLab: "#222c37",
+  Shell: "#89e051",
+  "ShellCheck Config": "#cecfcb",
+  Shen: "#120F14",
+  "Silverstripe Templates": "#005AE1",
+  "Simple File Verification": "#C9BFED",
+  Singularity: "#64E6AD",
+  SIP: "#4E8D83",
+  Skip: "#dea584",
+  Skript: "#FF9800",
+  Slang: "#1fbec9",
+  Slash: "#007eff",
+  Slice: "#003fa2",
+  Slim: "#2b2b2b",
+  Slint: "#2379F4",
+  Smalltalk: "#596706",
+  Smarty: "#f0c040",
+  Smithy: "#c44536",
+  SmPL: "#c94949",
+  Snakemake: "#419179",
+  Solidity: "#AA6746",
+  SourcePawn: "#f69e1d",
+  SPARQL: "#0C4597",
+  "SpiceDB Schema": "#a5318a",
+  SQF: "#3F3F3F",
+  SQL: "#e38c00",
+  SQLPL: "#e38c00",
+  Squirrel: "#800000",
+  "SRecode Template": "#348a34",
+  Stan: "#b2011d",
+  "Standard ML": "#dc566d",
+  Starlark: "#76d275",
+  Stata: "#1a5f91",
+  STL: "#373b5e",
+  StringTemplate: "#3fb34f",
+  Stylus: "#ff6347",
+  "SubRip Text": "#9e0101",
+  SugarSS: "#2fcc9f",
+  SuperCollider: "#46390b",
+  SurrealQL: "#ff00a0",
+  "Survex data": "#ffcc99",
+  Svelte: "#ff3e00",
+  SVG: "#ff9900",
+  Sway: "#00F58C",
+  Sweave: "#198ce7",
+  Swift: "#F05138",
+  SysML: "#3F51B5",
+  SystemVerilog: "#DAE1C2",
+  Tact: "#48b5ff",
+  Talon: "#333333",
+  Tcl: "#e4cc98",
+  Teal: "#00B1BC",
+  templ: "#66D0DD",
+  Terra: "#00004c",
+  "Terraform Template": "#7b42bb",
+  TeX: "#3D6117",
+  TextGrid: "#c8506d",
+  Textile: "#ffe7ac",
+  "TextMate Properties": "#df66e4",
+  Thrift: "#D12127",
+  "TI Program": "#A0AA87",
+  "TL-Verilog": "#C40023",
+  TLA: "#4b0079",
+  TMDL: "#f0c913",
+  Toit: "#c2c9fb",
+  Tolk: "#30A1F5",
+  TOML: "#9c4221",
+  "Tor Config": "#59316b",
+  "Tree-sitter Query": "#8ea64c",
+  TSQL: "#e38c00",
+  TSRX: "#6f00ff",
+  TSV: "#237346",
+  TSX: "#3178c6",
+  Turing: "#cf142b",
+  Twig: "#c1d026",
+  TXL: "#0178b8",
+  TypeScript: "#3178c6",
+  TypeSpec: "#4A3665",
+  Typst: "#239dad",
+  ucode: "#00b8d4",
+  Uiua: "#c87dff",
+  "Unified Parallel C": "#4e3617",
+  "Unity3D Asset": "#222c37",
+  Uno: "#9933cc",
+  UnrealScript: "#a54c4d",
+  "Untyped Plutus Core": "#36adbd",
+  UrWeb: "#ccccee",
+  V: "#4f87c4",
+  Vala: "#a56de2",
+  "Valve Data Format": "#f26025",
+  VBA: "#867db1",
+  VBScript: "#15dcdc",
+  vCard: "#ee2647",
+  VCL: "#148AA8",
+  "Velocity Template Language": "#507cff",
+  Vento: "#ff0080",
+  Verilog: "#b2b7f8",
+  Verse: "#518ef8",
+  Veryl: "#27a357",
+  "Vespa Schema Definition": "#61D790",
+  VHDL: "#adb2cb",
+  "Vim Help File": "#199f4b",
+  "Vim script": "#199f4b",
+  "Vim Snippet": "#199f4b",
+  "Vim9 Script": "#007030",
+  "Visual Basic .NET": "#945db7",
+  "Visual Basic 6.0": "#2c6353",
+  Volt: "#1F1F1F",
+  Vue: "#41b883",
+  Vyper: "#9F4CF2",
+  WDL: "#42f1f4",
+  "Web Ontology Language": "#5b70bd",
+  WebAssembly: "#04133b",
+  "WebAssembly Interface Type": "#6250e7",
+  WESL: "#0391e3",
+  WGSL: "#1a5e9a",
+  Whiley: "#d5c397",
+  Wikitext: "#fc5757",
+  "Windows Registry Entries": "#52d5ff",
+  wisp: "#7582D1",
+  "Witcher Script": "#ff0000",
+  "Wolfram Language": "#dd1100",
+  Wollok: "#a23738",
+  "World of Warcraft Addon Data": "#f7e43f",
+  Wren: "#383838",
+  X10: "#4B6BEF",
+  xBase: "#403a40",
+  XC: "#99DA07",
+  Xmake: "#22a079",
+  XML: "#0060ac",
+  "XML Property List": "#0060ac",
+  Xojo: "#81bd41",
+  Xonsh: "#285EEF",
+  XQuery: "#5232e7",
+  XSLT: "#EB8CEB",
+  Xtend: "#24255d",
+  Yacc: "#4B6C4B",
+  YAML: "#cb171e",
+  YARA: "#220000",
+  YASnippet: "#32AB90",
+  Yul: "#794932",
+  ZAP: "#0d665e",
+  ZenScript: "#00BCD1",
+  Zephir: "#118f9e",
+  Zig: "#ec915c",
+  ZIL: "#dc75e5",
+  Zimpl: "#d67711",
+  Zmodel: "#ff7100",
+};
+// Public repository snapshot, December 12, 2026.
+const snapshot = [
+  {
+    name: "A-cyanide-JS-repo",
+    description: "iOS tweaks that use cyanide",
+    language: null,
+    stargazers_count: 0,
+    updated_at: "2026-06-25T06:00:32Z",
+    homepage: null,
+    fork: false,
+    topics: [],
+  },
+  {
+    name: "Bluestone-MCBE-Add-on",
+    description: null,
+    language: "JavaScript",
+    stargazers_count: 0,
+    updated_at: "2026-06-25T18:06:36Z",
+    homepage: null,
+    fork: false,
+    topics: [],
+  },
+  {
+    name: "CoreTrust-18-Research",
+    description: null,
+    language: "Python",
+    stargazers_count: 0,
+    updated_at: "2026-10-31T13:45:40Z",
+    homepage: null,
+    fork: false,
+    topics: [],
+  },
+  {
+    name: "CVE-2026-20687-AppleJPEGDriver-UAF",
+    description:
+      "CVE-2026-20687: AppleJPEGDriver startDecoder Timeout UAF \u2014 iOS/macOS kernel vulnerability leading to deferred panic (A19 Pro, iOS 26.3 RC)",
+    language: null,
+    stargazers_count: 0,
+    updated_at: "2026-09-06T12:13:30Z",
+    homepage: "https://support.apple.com/en-us/126792",
+    fork: true,
+    topics: [],
+  },
+  {
+    name: "cyanide-repo",
+    description: null,
+    language: "JavaScript",
+    stargazers_count: 0,
+    updated_at: "2026-06-25T15:25:20Z",
+    homepage: null,
+    fork: false,
+    topics: [],
+  },
+  {
+    name: "HD0g",
+    description:
+      "A native iOS file manager and customization utility based on hotd0g, designed with simplicity and safety in mind.",
+    language: "Objective-C",
+    stargazers_count: 0,
+    updated_at: "2026-12-12T13:50:08Z",
+    homepage: null,
+    fork: true,
+    topics: [],
+  },
+  {
+    name: "Infern0",
+    description: "Infern0 \u2014 iOS tweak runner built on top of the DarkSword kernel r/w exploit",
+    language: "Objective-C",
+    stargazers_count: 33,
+    updated_at: "2026-12-03T03:06:25Z",
+    homepage: "",
+    fork: true,
+    topics: [],
+  },
+  {
+    name: "ios-sandbox-lab",
+    description: null,
+    language: "Python",
+    stargazers_count: 0,
+    updated_at: "2026-10-30T16:42:47Z",
+    homepage: null,
+    fork: false,
+    topics: [],
+  },
+  {
+    name: "Itemzflow",
+    description: "PS4 Game manager and Home menu alternative made using Open Source tools ",
+    language: null,
+    stargazers_count: 0,
+    updated_at: "2026-09-30T06:47:53Z",
+    homepage: "",
+    fork: true,
+    topics: [],
+  },
+  {
+    name: "JB-Try-not-JB-yet",
+    description:
+      "CVE-2026-112611: OOB Write in CoreGraphics (PDF ShadingType 5) via /N and /C0 array mismatch. Causes heap overflow (DoS). The Python PoC generates the malicious PDF, while the C-code uses a SIGSEGV handler to map the faulting memory and confirm the write primitive.",
+    language: null,
+    stargazers_count: 0,
+    updated_at: "2026-11-18T13:17:26Z",
+    homepage: null,
+    fork: true,
+    topics: [],
+  },
+  {
+    name: "LeviLaunchios",
+    description: "A launcher designed for Minecraft Bedrock Edition on ios it is a port",
+    language: "Java",
+    stargazers_count: 1,
+    updated_at: "2026-09-27T19:41:18Z",
+    homepage: "",
+    fork: true,
+    topics: [],
+  },
+  {
+    name: "MarioMC",
+    description: "A Minecraft client written in Rust from scratch",
+    language: null,
+    stargazers_count: 0,
+    updated_at: "2026-10-11T10:31:03Z",
+    homepage: null,
+    fork: true,
+    topics: [],
+  },
+  {
+    name: "minecraft-ios-mod",
+    description: null,
+    language: "C++",
+    stargazers_count: 1,
+    updated_at: "2026-07-20T02:03:58Z",
+    homepage: null,
+    fork: false,
+    topics: [],
+  },
+  {
+    name: "misakaReborn",
+    description: null,
+    language: null,
+    stargazers_count: 0,
+    updated_at: "2026-06-13T05:40:16Z",
+    homepage: null,
+    fork: true,
+    topics: [],
+  },
+  {
+    name: "nnnnnnn274.github.io",
+    description: "Infern0Ware: projects and experiments by Nnnnnnn274",
+    language: "HTML",
+    stargazers_count: 0,
+    updated_at: "2026-09-28T05:53:41Z",
+    homepage: "https://nnnnnnn274.github.io/",
+    fork: false,
+    topics: [],
+  },
+  {
+    name: "P1ck4x3",
+    description: "P1ck4x3 is a experimental toolbox i am making it is powered by darksword ",
+    language: "Swift",
+    stargazers_count: 0,
+    updated_at: "2026-09-26T14:15:37Z",
+    homepage: null,
+    fork: true,
+    topics: [],
+  },
+  {
+    name: "Paperword",
+    description: "Pdf to word",
+    language: "JavaScript",
+    stargazers_count: 0,
+    updated_at: "2026-10-18T14:54:59Z",
+    homepage: null,
+    fork: false,
+    topics: [],
+  },
+  {
+    name: "Plumbum",
+    description: "An iOS costumization toolbox with actual repos!!!",
+    language: "Objective-C",
+    stargazers_count: 0,
+    updated_at: "2026-11-25T19:55:32Z",
+    homepage: "",
+    fork: false,
+    topics: [],
+  },
+  {
+    name: "ReStore",
+    description: "ReStore is a fork of Sidestore that adds more stuff.",
+    language: "Swift",
+    stargazers_count: 0,
+    updated_at: "2026-12-03T15:07:08Z",
+    homepage: "",
+    fork: false,
+    topics: [],
+  },
+  {
+    name: "shehehehhd",
+    description: null,
+    language: null,
+    stargazers_count: 0,
+    updated_at: "2025-06-15T06:27:13Z",
+    homepage: null,
+    fork: false,
+    topics: [],
+  },
+  {
+    name: "sm64-port",
+    description: "A port of https://www.github.com/n64decomp/sm64 for modern devices.",
+    language: null,
+    stargazers_count: 0,
+    updated_at: "2026-10-11T10:32:16Z",
+    homepage: "https://discord.gg/7bcNTPK",
+    fork: true,
+    topics: [],
+  },
+  {
+    name: "Stickjit-",
+    description: null,
+    language: null,
+    stargazers_count: 0,
+    updated_at: "2025-04-13T16:42:03Z",
+    homepage: null,
+    fork: false,
+    topics: [],
+  },
+  {
+    name: "Stickjit-repo-sidestore-unofficial-",
+    description: null,
+    language: null,
+    stargazers_count: 0,
+    updated_at: "2025-04-13T16:33:09Z",
+    homepage: null,
+    fork: false,
+    topics: [],
+  },
+  {
+    name: "Stikjit_Sidestore_Repo",
+    description: null,
+    language: null,
+    stargazers_count: 1,
+    updated_at: "2025-06-29T21:29:18Z",
+    homepage: null,
+    fork: false,
+    topics: [],
+  },
+  {
+    name: "uhh",
+    description: null,
+    language: null,
+    stargazers_count: 0,
+    updated_at: "2026-01-28T20:09:09Z",
+    homepage: null,
+    fork: false,
+    topics: [],
+  },
+  {
+    name: "worse_query",
+    description: "A sandbox escape for iOS 26 and 27, again",
+    language: null,
+    stargazers_count: 0,
+    updated_at: "2026-11-15T12:54:48Z",
+    homepage: "",
+    fork: true,
+    topics: [],
+  },
+];
+// Render the field once per size. Pointer motion composites the finished canvas.
+const canvas = $("canvas");
+function drawField() {
+  const ctx = canvas.getContext("2d");
+  const scale = Math.min(devicePixelRatio, 2);
+  canvas.width = Math.round(canvas.clientWidth * scale);
+  canvas.height = Math.round(canvas.clientHeight * scale);
+  ctx.scale(canvas.width / 900, canvas.height / 650);
+  if (mobile.matches) {
+    ctx.translate(-80, 65);
+    ctx.scale(1.09, 0.75);
+  }
+  let seed = 17;
+  const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const { sin, cos } = Math;
+  for (let n = 0; n < 560; n++) {
+    const x = random() * 900,
+      y = random() * 650;
+    const size = random() ** 4 * 1.6 + 0.4;
+    ctx.fillStyle = random() > 0.9 ? "#ff466e" : "#64ffcc";
+    ctx.globalAlpha = random() * 0.68;
+    ctx.fillRect(x, y, size, size);
+  }
+  for (const [x, y] of [
+    [288, 167],
+    [520, 107],
+    [773, 211],
+    [413, 515],
+    [840, 502],
+    [174, 366],
+    [638, 552],
+  ]) {
+    ctx.globalAlpha = 0.6;
+    ctx.fillStyle = "#56e6b3";
+    ctx.fillRect(x - 4, y, 9, 1);
+    ctx.fillRect(x, y - 4, 1, 9);
+  }
+  function wave(red) {
+    const lines = red ? 46 : 114;
+    function height(x, t) {
+      const a = x / 900;
+      const drift = sin(9 * a - 2 + t * 2);
+      return red
+        ? 365 + 87 * sin(8 * a + 2.6 + t * 0.9) + 86 * t * cos(9 * a) + 24 * sin(12 * a + t * 3)
+        : 298 +
+            110 * sin(9.8 * a + 0.1 + t * 2.35) -
+            126 * a ** 5 +
+            175 * t * cos(9 * a - 2) +
+            60 * sin(13 * a + 1.6 + t * 3.1) +
+            16 * drift;
+    }
+    const rgb = red ? "255,28,67" : "26,248,157";
+    ctx.globalCompositeOperation = "lighter";
+    for (let row = 0; row < lines; row++) {
+      const t = row / lines - 0.5;
+      ctx.beginPath();
+      for (let x = 0; x <= 900; x += 2) ctx.lineTo(x, height(x, t));
+      ctx.lineWidth = row % 12 === 0 ? 1.1 : 0.7;
+      ctx.strokeStyle = "rgb(" + rgb + ")";
+      ctx.globalAlpha = (red ? 0.26 : 0.315) * (0.66 + 0.34 * cos(t * 5)) * (0.6 + random() * 0.7);
+      ctx.stroke();
+      for (let x = random() * 5; x < 900; x += 5) {
+        const y = height(x, t),
+          size = 0.45 + random() * 1.1;
+        ctx.globalAlpha = random() * 0.98;
+        ctx.fillStyle = ctx.strokeStyle;
+        ctx.fillRect(x, y, size, size);
+        if (random() < 0.14) {
+          ctx.globalAlpha = random() * 0.6;
+          ctx.fillRect(x, y + (random() - 0.5) * random() * 180, size, size);
+        }
+      }
+    }
+  }
+  wave(true);
+  wave(false);
+  ctx.globalAlpha = 1;
+  ctx.globalCompositeOperation = "destination-in";
+  const gradient = ctx.createLinearGradient(0, 0, 900, 0);
+  gradient.addColorStop(0, "transparent");
+  gradient.addColorStop(mobile.matches ? 0.13 : 0.26, "#0001");
+  gradient.addColorStop(0.49, "black");
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, -150, 1000, 1100);
+}
+new ResizeObserver(drawField).observe(canvas);
+let drift;
+$(".hero").addEventListener("pointermove", (e) => {
+  if (!pointer.matches || reduced.matches || mobile.matches) return;
+  const r = canvas.parentElement.getBoundingClientRect();
+  const x = (e.clientX / r.width - 0.5) * 24,
+    y = ((e.clientY - r.top) / r.height - 0.5) * 31;
+  cancelAnimationFrame(drift);
+  drift = requestAnimationFrame(
+    () => (canvas.style.transform = `scale(1.04) translate3d(${x}px,${y}px,0)`),
+  );
+});
+$(".hero").addEventListener("pointerleave", () => (canvas.style.transform = ""));
+
+// Vector badges use independent lighting, beveled edges and a shared perspective.
+function artwork(i) {
+  const c = featured[i].color;
+  const dust = Array.from(
+    { length: 42 },
+    (_, n) =>
+      `<circle cx="${(n * 79) % 362}" cy="${(n * 61) % 192}" fill="${c}" r="${0.5 + (n % 4) * 0.25}" opacity="${0.18 + (n % 6) * 0.1}"/>`,
+  ).join("");
+  const flame =
+    '<path d="M56 14C84 29 92 49 84 68Q97 60 98 48C121 85 98 115 73 118C93 103 80 82 66 66C68 79 42 94 58 118C21 112 13 74 34 52Q34 67 46 72C36 53 69 37 56 14Z"/><path d="M66 119C48 108 69 96 66 84Q90 111 66 119"/>';
+  const pick =
+    '<path d="M19 93 71 41 82 52 30 104 18 105Z"/><path d="M28 25Q59 13 81 30L91 21 104 34 95 43Q111 65 101 97L95 73Q83 48 53 34Z"/>';
+  const tile = `<defs>
+<linearGradient id="glass${i}" x2=".8" y2="1"><stop stop-color="${c}" stop-opacity=".5"/><stop offset=".36" stop-color="${c}" stop-opacity=".13"/><stop offset="1" stop-color="#000" stop-opacity=".7"/></linearGradient>
+<linearGradient id="rim${i}" x2=".5" y2="1"><stop stop-color="white"/><stop offset=".28" stop-color="${c}"/><stop offset=".68" stop-color="${c}" stop-opacity=".26"/><stop offset="1" stop-color="${c}"/></linearGradient>
+<linearGradient id="face${i}" x2=".3" y2="1"><stop stop-color="#fff"/><stop offset=".27" stop-color="${i ? "#86ffe2" : "#ff8294"}"/><stop offset=".9" stop-color="${c}"/></linearGradient>
+<filter id="blur${i}" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
+</defs>
+<g transform="translate(116 35) rotate(${i ? 12 : -12} 64 64) skewX(-3)">
+<rect y="9" width="130" height="130" rx="33" fill="#060a08" stroke="${c}" stroke-opacity=".6"/>
+<rect y="5" width="130" height="130" rx="33" fill="url(#glass${i})" stroke="${c}" stroke-opacity=".44"/>
+<rect width="130" height="130" rx="33" fill="#090c0c"/>
+<rect width="130" height="130" rx="33" fill="url(#glass${i})" stroke="url(#rim${i})" stroke-width="2"/>
+<rect x="4" y="4" width="122" height="122" rx="29" stroke="white" stroke-opacity=".15"/>
+<g transform="translate(7 5) scale(.9)" fill="${c}"><g filter="url(#blur${i})">${i ? pick : flame}</g><g transform="translate(0 3)">${i ? pick : flame}</g><g fill="url(#face${i})">${i ? pick : flame}</g></g></g>`;
+  return `<div class="visual" aria-hidden="true"><svg viewBox="0 0 360 202">${dust}${i === 2 ? voxel() : tile}</svg></div>`;
+}
+function voxel() {
+  let seed = 131;
+  const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  function side(matrix, brightness, top = false) {
+    let face = "";
+    for (let x = 0; x < 12; x++) {
+      const edge = 2 + Math.floor(rand() * 3);
+      for (let y = 0; y < 12; y++) {
+        const grass = top || y < edge;
+        const color = grass
+          ? `hsl(${92 + rand() * 22} 57% ${brightness * (33 + rand() * 26)}%)`
+          : `hsl(${20 + rand() * 10} 39% ${brightness * (23 + rand() * 26)}%)`;
+        face += `<rect x="${x}" y="${y}" width="1.04" height="1.04" fill="${color}"/>`;
+      }
+    }
+    return `<g transform="matrix(${matrix})">${face}</g>`;
+  }
+  return (
+    side("6 3.2 0 7 108 61", 0.92) +
+    side("6 -3.2 0 7 180 99.4", 0.63) +
+    side("6 3.2 -6 3.2 180 22.6", 1.22, true)
+  );
+}
+const escapeHTML = (value) =>
+  String(value).replace(
+    /[&<>"']/g,
+    (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char],
+  );
+const clean = (str) => str.toLowerCase().trim();
+function category(r) {
+  const terms = [r.name, r.description, ...(r.topics || [])].join(" ");
+  if (/minecraft|mcbe|bedrock/i.test(terms)) return 2;
+  if (
+    /ios|iphone|swift|objective-c|sidestore|stic?k[-_]?jit|cyanide|misaka|coretrust|applejpeg|coregraphics/i.test(
+      terms + " " + r.language,
+    )
+  )
+    return 1;
+  return 3;
+}
+const highlight = (r) => featured.find((f) => clean(f.name) === clean(r.name));
+function language(name) {
+  return name
+    ? `<span class="lang" style="--color:${/^#[\da-f]{6}$/i.test(languageColors[name]) ? languageColors[name] : "#bcc9c3"}">${escapeHTML(name)}</span>`
+    : "";
+}
+function relative(date) {
+  const seconds = Math.max(0, (Date.now() - Date.parse(date)) / 1000);
+  for (const [duration, unit] of [
+    [31536000, "year"],
+    [2592000, "month"],
+    [604800, "week"],
+    [86400, "day"],
+    [3600, "hour"],
+    [60, "minute"],
+  ]) {
+    if (seconds >= duration)
+      return new Intl.RelativeTimeFormat("en").format(-Math.floor(seconds / duration), unit);
+  }
+  return "Just now";
+}
+function meta(r) {
+  return `<div class="meta">${language(r.language)}<span>${icon("star")}${r.stargazers_count} ${r.stargazers_count === 1 ? "star" : "stars"}</span><time datetime="${escapeHTML(r.updated_at)}" title="Updated ${escapeHTML(new Date(r.updated_at).toLocaleString())}">${relative(r.updated_at)}</time></div>`;
+}
+function resources(r) {
+  const url = profile + "/" + encodeURIComponent(r.name);
+  const link = (url, text) => `<a href="${escapeHTML(url)}">${text} ${icon("out")}</a>`;
+  let site = "";
+  try {
+    const u = new URL(r.homepage);
+    if (u.protocol === "https:" || u.protocol === "http:") site = link(u.href, "Website");
+  } catch {}
+  return `<div class="resources">${link(url, "Repository")}${link(url + "/releases", "Releases")}${site}</div>`;
+}
+function describe(r) {
+  return escapeHTML(
+    highlight(r)?.description ||
+      r.description ||
+      `${r.fork ? "Forked" : "Public"} ${r.language || "GitHub"} repository by Nnnnnnn274.`,
+  );
+}
+function repoCard(r) {
+  return `<article class="repo"><div class="card-top">${icon("book")}<h3><button data-name="${escapeHTML(r.name)}" aria-haspopup="dialog">${escapeHTML(r.name)}</button></h3>${r.fork ? '<span class="fork">' + icon("fork") + "Fork</span>" : ""}</div><p>${describe(r)}</p>${meta(r)}${resources(r)}</article>`;
+}
+const reveal =
+  "IntersectionObserver" in window
+    ? new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          reveal.unobserve(entry.target);
+          if (!reduced.matches)
+            entry.target.animate(
+              [
+                { opacity: 0, transform: "translateY(16px)" },
+                { opacity: 1, transform: "translateY(0)" },
+              ],
+              {
+                duration: 480,
+                delay: (Array.from(entry.target.parentNode.children).indexOf(entry.target) % 3) * 65,
+                easing: "cubic-bezier(.16,1,.3,1)",
+                fill: "backwards",
+              },
+            );
+        }
+      })
+    : null;
+$("#showcase").innerHTML = featured
+  .map(
+    (f, i) =>
+      `<article class="project" style="--wash:${f.color}18;--glow:${f.color}33">${artwork(i)}<h3><button data-name="${f.name}" aria-haspopup="dialog">${f.title}</button></h3><a class="out" href="${profile}/${f.name}" aria-label="View ${f.title} on GitHub">${icon("out")}</a><p>${f.description}</p><div class="tags">${language(f.language)}<span>${f.tag}</span></div></article>`,
+  )
+  .join("");
+document.querySelectorAll("article").forEach((card) => reveal?.observe(card));
+document.querySelectorAll(".project").forEach((card) => {
+  let frame;
+  card.onpointermove = (e) => {
+    if (!pointer.matches || reduced.matches) return;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      const bounds = card.getBoundingClientRect(),
+        x = e.clientX - bounds.left,
+        y = e.clientY - bounds.top;
+      card.style.setProperty("--x", x + "px");
+      card.style.setProperty("--y", y + "px");
+      card.style.transform = `perspective(950px) rotateY(${(x / bounds.width - 0.5) * 7}deg) rotateX(${(0.5 - y / bounds.height) * 7}deg) translateY(-4px)`;
+    });
+  };
+  card.onpointerleave = () => {
+    cancelAnimationFrame(frame);
+    card.style.transform = "";
+  };
+});
+// Repository explorer state and rendering.
+let repos = snapshot,
+  filter = 0,
+  limit = 9;
+const query = $("#query"),
+  sort = $("#sort"),
+  results = $("#results");
+$("#filters").innerHTML = categories
+  .map((name, i) => `<button data-index="${i}">${escapeHTML(name)}</button>`)
+  .join("");
+function render(append = false) {
+  const term = clean(query.value);
+  const matches = repos.filter(
+    (r) =>
+      (!filter || category(r) === filter) &&
+      clean(
+        [
+          r.name,
+          r.description,
+          highlight(r)?.title,
+          highlight(r)?.description,
+          r.language,
+          ...(r.topics || []),
+        ].join(" "),
+      ).includes(term),
+  );
+  matches.sort(
+    (a, b) =>
+      (sort.value === "stars" && b.stargazers_count - a.stargazers_count) ||
+      Date.parse(b.updated_at) - Date.parse(a.updated_at) ||
+      a.name.localeCompare(b.name),
+  );
+  $("#filters")
+    .querySelectorAll("button")
+    .forEach((el, i) => el.setAttribute("aria-pressed", i === filter));
+  $("#count").textContent = matches.length === 1 ? "1 repository" : matches.length + " repositories";
+  const start = append ? results.children.length : 0;
+  if (!append) {
+    for (const card of results.children) reveal?.unobserve(card);
+    results.replaceChildren();
+  }
+  results.insertAdjacentHTML("beforeend", matches.slice(start, limit).map(repoCard).join(""));
+  if (!matches.length)
+    results.innerHTML =
+      '<div class="empty">No repositories found. <button id="reset">Clear filters</button></div>';
+  else for (const card of Array.from(results.children).slice(start)) reveal?.observe(card);
+  $("#more").hidden = limit >= matches.length;
+  if (append) results.children[start]?.querySelector("button").focus({ preventScroll: true });
+}
+function changeFilter(i, clear = false) {
+  filter = i;
+  if (clear) query.value = "";
+  limit = 9;
+  render();
+}
+$("#filters").onclick = (e) => {
+  if (e.target.matches("button")) changeFilter(Number(e.target.dataset.index));
+};
+$("#more").onclick = () => {
+  limit += 9;
+  render(true);
+};
+query.oninput = sort.onchange = () => changeFilter(filter);
+results.addEventListener("click", (e) => {
+  if (e.target.id === "reset") {
+    changeFilter(0, true);
+    query.focus();
+  }
+});
+function stats(count, saved) {
+  $("#stars").textContent = repos.reduce((n, r) => n + r.stargazers_count, 0);
+  $("#total").textContent = count;
+  const langs = Array.from(new Set(repos.map((r) => r.language).filter(Boolean))).sort();
+  $("#languages").textContent = langs.length;
+  $("#languages").parentElement.title = langs.join(", ");
+  $("#source").textContent = saved ? "Saved GitHub snapshot" : "Live from GitHub";
+  $("#source").classList.toggle("saved", saved);
+}
+// Keep the current list visible until all GitHub pages have arrived.
+async function request(url, signal) {
+  const response = await fetch(url, { signal, headers: { Accept: "application/vnd.github+json" } });
+  if (!response.ok) throw Error("GitHub unavailable");
+  return response.json();
+}
+let refreshing = false;
+async function refresh() {
+  if (refreshing) return;
+  refreshing = true;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 10000);
+  try {
+    const user = request(api, controller.signal).catch(() => null);
+    const list = new Map();
+    for (let page = 1; ; page++) {
+      const rows = await request(
+        api + "/repos" + (page === 1 ? "" : "?page=" + page),
+        controller.signal,
+      );
+      if (
+        !Array.isArray(rows) ||
+        rows.some(
+          (r) =>
+            !r.name ||
+            !Number.isInteger(r.stargazers_count) ||
+            !Number.isFinite(Date.parse(r.updated_at)),
+        )
+      )
+        throw Error("Invalid repository response");
+      const previous = list.size;
+      rows.forEach((r) => list.set(r.name, r));
+      if (rows.length < 30) break;
+      if (list.size === previous) throw Error("Repeated page");
+    }
+    const info = await user;
+    if ((!info && !list.size) || info?.public_repos > list.size) throw Error("Incomplete listing");
+    repos = [...list.values()];
+    stats(info?.public_repos === repos.length ? info.public_repos : repos.length, false);
+    render();
+    if (palette.open) commands();
+  } catch {
+    stats(repos.length, true);
+  } finally {
+    clearTimeout(timeout);
+    refreshing = false;
+  }
+}
+// Project details and keyboard commands.
+const detail = $("#detail"),
+  palette = $("#palette"),
+  command = $("#command"),
+  options = $("#options");
+function inspect(name) {
+  const r = repos.find((r) => clean(r.name) === clean(name)) || snapshot.find((r) => r.name === name);
+  if (!r) return;
+  $("#info").innerHTML =
+    `<h2 id="project-title">${escapeHTML(r.name)}</h2><p>${describe(r)}</p>${meta(r)}${resources(r)}`;
+  detail.showModal();
+}
+document.addEventListener("click", (e) => {
+  const button = e.target.closest("[data-name]");
+  if (button) inspect(button.dataset.name);
+});
+for (const modal of [palette, detail]) {
+  modal.querySelector(".close").onclick = () => modal.close();
+  modal.addEventListener("click", (e) => {
+    if (e.target !== modal) return;
+    const r = modal.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)
+      modal.close();
+  });
+}
+let toastTimer;
+async function copy() {
+  try {
+    await navigator.clipboard.writeText(profile);
+    $("#toast").textContent = "GitHub profile link copied";
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => ($("#toast").textContent = ""), 2500);
+  } catch {
+    window.prompt("Copy GitHub profile link", profile);
+  }
+}
+function jump(id) {
+  const target = document.getElementById(id);
+  target.tabIndex = -1;
+  target.focus({ preventScroll: true });
+  location.hash = id;
+  target.scrollIntoView();
+}
+let choices = [],
+  selected = 0;
+function commands() {
+  const term = clean(command.value);
+  choices = [
+    ["layers", "Jump to featured projects", () => jump("featured")],
+    ["book", "Jump to repositories", () => jump("repositories")],
+    ["code", "Jump to tech stack", () => jump("stack")],
+    ["github", "Copy GitHub profile link", copy],
+    ...categories.map((label, i) => [
+      "search",
+      "Filter repositories · " + label,
+      () => {
+        changeFilter(i, true);
+        jump("repositories");
+      },
+    ]),
+    ...repos
+      .slice()
+      .sort((a, b) => b.stargazers_count - a.stargazers_count)
+      .map((r) => ["book", "Inspect " + r.name, () => inspect(r.name), highlight(r)?.title || ""]),
+  ].filter((item) => clean(item[1] + " " + (item[3] || "")).includes(term));
+  options.innerHTML =
+    choices
+      .map(
+        ([symbol, label], i) =>
+          `<div class="option" role="option" id="option-${i}" data-id="${i}">${icon(symbol)}${escapeHTML(label)}</div>`,
+      )
+      .join("") || '<div class="empty">No matching commands or projects.</div>';
+  selectOption(0);
+}
+function selectOption(index, scroll = true) {
+  command.removeAttribute("aria-activedescendant");
+  if (!choices.length) return;
+  selected = (index + choices.length) % choices.length;
+  Array.from(options.children).forEach((el, i) => el.setAttribute("aria-selected", selected === i));
+  const active = options.children[selected];
+  command.setAttribute("aria-activedescendant", active.id);
+  if (scroll) active.scrollIntoView({ block: "nearest" });
+}
+function execute(i) {
+  if (!choices[i]) return;
+  palette.close();
+  choices[i][2]();
+}
+options.onmousemove = (e) => {
+  if (!e.movementX && !e.movementY) return;
+  const el = e.target.closest(".option");
+  if (el) selectOption(Number(el.dataset.id), false);
+};
+options.onclick = (e) => {
+  const el = e.target.closest(".option");
+  if (el) execute(Number(el.dataset.id));
+};
+command.oninput = commands;
+command.onkeydown = (e) => {
+  if (e.isComposing) return;
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    e.preventDefault();
+    selectOption(selected + (e.key === "ArrowDown" ? 1 : -1));
+  } else if (e.key === "Enter") {
+    e.preventDefault();
+    execute(selected);
+  }
+};
+function toggle() {
+  if (palette.open) return palette.close();
+  detail.close();
+  command.value = "";
+  palette.showModal();
+  commands();
+  command.focus();
+}
+$("#quick").onclick = toggle;
+document.addEventListener("keydown", (e) => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+    e.preventDefault();
+    if (!e.repeat) toggle();
+  }
+});
+const links = Array.from(document.querySelectorAll(".links a"));
+function activeSection() {
+  const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 3;
+  const current = bottom
+    ? links.at(-1)
+    : links.filter((a) => $(a.hash).getBoundingClientRect().top <= 155).at(-1);
+  for (const link of links) {
+    link.classList.toggle("active", link === current);
+    if (link === current) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  }
+}
+window.addEventListener("scroll", activeSection, { passive: true });
+window.addEventListener("online", refresh);
+setInterval(() => {
+  for (const time of document.querySelectorAll("time")) time.textContent = relative(time.dateTime);
+}, 60000);
+stats(snapshot.length, true);
+render();
+activeSection();
+refresh();
